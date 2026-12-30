@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LIjV Wave Intelligence | Fibonacci Precision Trading</title>
+  <title>LIjV — Liquidity Isn’t Just Volume</title>
+  <link rel="icon" type="image/png" href="lijv.png">
   <style>
     :root {
       --primary: #667eea;
@@ -17,6 +18,30 @@
       --bg-primary: #0a0f1f;
       --bg-secondary: #0f1629;
       --bg-tertiary: #151d2e;
+      --canvas-bg: #070c18;
+      --canvas-panel-bg: #080d18;
+      --canvas-text: #a0a9bd;
+      --canvas-text-muted: #738198;
+      --canvas-grid: rgba(150,170,205,.14);
+      --canvas-grid-strong: rgba(147,164,190,.28);
+      --canvas-pill-bg: #e8eefc;
+      --canvas-pill-text: #101827;
+      --canvas-cursor-bg: rgba(15,22,41,.95);
+      --canvas-fib-label: #ffd700;
+      --canvas-price-line: rgba(255,255,255,.72);
+      --canvas-momentum: #00ffff;
+      --canvas-column-highlight: rgba(52,211,153,.045);
+      --drawer-start: #0e172b;
+      --drawer-end: #070c19;
+      --drawer-surface: rgba(7, 12, 24, .45);
+      --drawer-hover: rgba(0,229,255,.07);
+      --drawer-text: #e6f4ff;
+      --drawer-muted: #8493ad;
+      --drawer-border: rgba(0, 229, 255, .28);
+      --drawer-accent: #61e7ff;
+      --drawer-field-bg: #0b1322;
+      --drawer-field-text: #e6efff;
+      --drawer-actions: linear-gradient(180deg, rgba(9,15,28,0), rgba(9,15,28,.98) 20%);
       --text-primary: #e0e0ff;
       --text-secondary: #a0a0b0;
       --text-muted: #707080;
@@ -25,15 +50,48 @@
     }
     [data-theme="light"] {
       --bg-primary: #ffffff; --bg-secondary: #f8f9ff; --bg-tertiary: #f0f2ff;
+      --canvas-bg: #f5f7fc; --canvas-panel-bg: #ffffff;
+      --canvas-text: #46556c; --canvas-grid: rgba(55,75,105,.18);
+      --canvas-text-muted: #59677d; --canvas-grid-strong: rgba(55,75,105,.3);
+      --canvas-pill-bg: #24334a; --canvas-pill-text: #f5f8ff; --canvas-cursor-bg: rgba(224,231,242,.96);
+      --canvas-fib-label: #856100; --canvas-price-line: rgba(31,45,65,.72);
+      --canvas-momentum: #007f91; --canvas-column-highlight: rgba(16,120,74,.08);
+      --drawer-start: #ffffff; --drawer-end: #f1f4fb; --drawer-surface: rgba(255,255,255,.82);
+      --drawer-hover: rgba(72,91,145,.08);
+      --drawer-text: #202b3d; --drawer-muted: #59677d; --drawer-border: rgba(72, 91, 145, .22);
+      --drawer-accent: #246c9b; --drawer-field-bg: #ffffff; --drawer-field-text: #202b3d;
+      --drawer-actions: linear-gradient(180deg, rgba(255,255,255,0), rgba(241,244,251,.98) 20%);
       --text-primary: #222233; --text-secondary: #555566; --text-muted: #888899;
       --border-color: rgba(102, 126, 234, 0.16);
     }
     [data-theme="blue"] {
       --bg-primary: #001f3f; --bg-secondary: #001a33; --bg-tertiary: #0d1b2a;
+      --canvas-bg: #00172e; --canvas-panel-bg: #001b36;
+      --canvas-text: #9dc5e4; --canvas-grid: rgba(87,155,205,.16);
+      --canvas-text-muted: #7fa8c8; --canvas-grid-strong: rgba(87,155,205,.3);
+      --canvas-pill-bg: #cfeaff; --canvas-pill-text: #06213b; --canvas-cursor-bg: rgba(0,31,63,.95);
+      --canvas-fib-label: #ffd166; --canvas-price-line: rgba(210,235,255,.76);
+      --canvas-momentum: #4de8ff; --canvas-column-highlight: rgba(52,211,153,.06);
+      --drawer-start: #062747; --drawer-end: #00152b; --drawer-surface: rgba(0, 31, 63, .7);
+      --drawer-hover: rgba(0,191,255,.09);
+      --drawer-text: #d7efff; --drawer-muted: #8db4d2; --drawer-border: rgba(0, 191, 255, .32);
+      --drawer-accent: #51caff; --drawer-field-bg: #06213b; --drawer-field-text: #d7efff;
+      --drawer-actions: linear-gradient(180deg, rgba(0,21,43,0), rgba(0,21,43,.98) 20%);
       --text-primary: #cceeff; --accent: #00bfff; --primary: #0099ff; --secondary: #0066cc;
     }
     [data-theme="green"] {
       --bg-primary: #0a1f0a; --bg-secondary: #051505; --bg-tertiary: #0d2d0d;
+      --canvas-bg: #071707; --canvas-panel-bg: #0a1c0a;
+      --canvas-text: #a4c6a4; --canvas-grid: rgba(110,185,110,.16);
+      --canvas-text-muted: #85a885; --canvas-grid-strong: rgba(110,185,110,.3);
+      --canvas-pill-bg: #d7f0d7; --canvas-pill-text: #0b210c; --canvas-cursor-bg: rgba(8,30,10,.95);
+      --canvas-fib-label: #c5a800; --canvas-price-line: rgba(215,245,215,.76);
+      --canvas-momentum: #55e8c1; --canvas-column-highlight: rgba(96,210,110,.07);
+      --drawer-start: #102b12; --drawer-end: #061306; --drawer-surface: rgba(8, 30, 10, .72);
+      --drawer-hover: rgba(0,255,0,.08);
+      --drawer-text: #d8f5d8; --drawer-muted: #91b091; --drawer-border: rgba(0, 255, 0, .24);
+      --drawer-accent: #78e878; --drawer-field-bg: #0b210c; --drawer-field-text: #d8f5d8;
+      --drawer-actions: linear-gradient(180deg, rgba(6,19,6,0), rgba(6,19,6,.98) 20%);
       --text-primary: #ccffcc; --accent: #00ff00; --primary: #00cc00; --secondary: #009900;
     }
 
@@ -46,19 +104,74 @@
       padding-bottom: 104px;
     }
 
+    .welcome-screen {
+      position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center;
+      min-height: 100vh; min-height: 100dvh; overflow: hidden; padding: 28px;
+      color: #f5f7fb; text-align: center;
+      background: radial-gradient(ellipse at 50% 42%, rgba(33,54,80,.22), transparent 44%), #030405;
+      transition: opacity .55s ease, visibility .55s ease, transform .55s ease;
+    }
+    .welcome-screen[hidden] { display: none; }
+    .welcome-screen::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .14;
+      background-image: linear-gradient(rgba(150,190,220,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(150,190,220,.12) 1px, transparent 1px);
+      background-size: 58px 58px; mask-image: radial-gradient(ellipse at center, #000, transparent 76%); }
+    .welcome-screen::after { content: ''; position: absolute; inset: 16px; border: 1px solid rgba(255,255,255,.07); border-radius: 22px; pointer-events: none; }
+    .welcome-screen.is-leaving { opacity: 0; visibility: hidden; transform: scale(1.02); pointer-events: none; }
+    .welcome-glow { position: absolute; width: min(72vw,620px); aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, rgba(42,133,188,.14), rgba(90,43,141,.07) 36%, transparent 70%); filter: blur(18px); }
+    .welcome-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; width: min(100%,860px); animation: welcome-rise .8s cubic-bezier(.2,.8,.2,1) both; }
+    .welcome-kicker { display: inline-flex; align-items: center; gap: 9px; color: #a7b3c5; font: 700 10px/1.4 'Courier New',monospace; letter-spacing: .2em; text-transform: uppercase; }
+    .welcome-kicker::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #64e6c6; box-shadow: 0 0 13px rgba(100,230,198,.85); }
+    .welcome-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, 240px); align-items: stretch; gap: 14px; width: min(100%, 590px); margin: clamp(16px,3vh,30px) 0 14px; }
+    .welcome-brand-card, .welcome-clock-card { position: relative; display: grid; place-items: center; min-width: 0; min-height: 220px; overflow: hidden; border: 1px solid rgba(151,187,218,.17); border-radius: 22px; background: linear-gradient(145deg, rgba(18,27,42,.88), rgba(7,11,19,.9)); box-shadow: inset 0 1px rgba(255,255,255,.035), 0 22px 60px rgba(0,0,0,.24); }
+    .welcome-brand-card::after, .welcome-clock-card::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 45%, rgba(80,161,190,.1), transparent 68%); }
+    .welcome-brand-card { padding: 12px; }
+    .welcome-logo { position: relative; z-index: 1; display: block; width: min(100%, 270px); aspect-ratio: 1; object-fit: contain; border-radius: 14px; filter: drop-shadow(0 16px 34px rgba(49,142,195,.16)); }
+    .welcome-clock-card { align-content: center; gap: 5px; padding: 16px 10px 12px; border-color: rgba(111,226,238,.2); background: linear-gradient(155deg, rgba(16,26,43,.96), rgba(10,12,25,.96)); }
+    .welcome-clock-card::before { content: ''; position: absolute; width: 150px; height: 150px; border-radius: 50%; background: rgba(132,83,205,.13); filter: blur(40px); pointer-events: none; }
+    .welcome-content h1 { margin-top: 0; color: #f4f7fb; font-size: clamp(25px,4vw,43px); font-weight: 650; letter-spacing: -.045em; }
+    .welcome-copy { max-width: 440px; margin-top: 10px; color: #9aa8bb; font-size: clamp(13px,1.6vw,16px); line-height: 1.65; }
+    .welcome-launch { display: inline-flex; align-items: center; justify-content: center; gap: 22px; min-width: 218px; min-height: 52px; margin-top: 27px; padding: 0 21px;
+      border: 1px solid rgba(161,225,238,.62); border-radius: 999px; color: #071219; background: linear-gradient(115deg,#f8fbff,#bcebf2);
+      box-shadow: 0 8px 34px rgba(81,182,203,.15); font-size: 13px; font-weight: 800; cursor: pointer; transition: transform .2s,box-shadow .2s; }
+    .welcome-launch:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(81,182,203,.28); }
+    .welcome-launch span { font-size: 18px; }
+    .welcome-launch:focus-visible { outline: 3px solid #68e4ff; outline-offset: 5px; }
+    .welcome-note { margin-top: 15px; color: #67758a; font: 10px/1.5 'Courier New',monospace; letter-spacing: .04em; }
+    .clock-card-caption { position: relative; z-index: 1; margin-top: 1px; color: #6f839c; font: 700 7px 'Courier New',monospace; letter-spacing: .15em; }
+    .welcome-clock { position: relative; z-index: 1; display: grid; gap: 3px; justify-items: center; margin-top: 5px; color: #aab8ca; font-family: 'Courier New',monospace; font-variant-numeric: tabular-nums; }
+    .welcome-clock time:first-child { color: #f0f6ff; font-size: 13px; font-weight: 700; letter-spacing: .08em; }
+    .welcome-clock time:last-child { color: #8797ae; font-size: 8px; letter-spacing: .04em; }
+    .fib-clock { position: relative; z-index: 1; flex: 0 0 auto; display: grid; place-items: center; width: clamp(146px, 15vw, 174px); aspect-ratio: 1; margin: 0; isolation: isolate; }
+    .fib-clock::before, .fib-clock::after { content: ''; position: absolute; inset: 3%; border: 1px solid rgba(111, 226, 238, .2); border-radius: 50%; pointer-events: none; }
+    .fib-clock::after { inset: 10%; border-color: rgba(207, 135, 255, .18); }
+    .fib-clock svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+    .fib-spiral { fill: none; stroke: url(#fibClockGradient); stroke-width: 1.15; stroke-linecap: round; opacity: .8; filter: drop-shadow(0 0 4px rgba(89, 226, 239, .45)); }
+    .fib-ring { fill: none; stroke: rgba(143, 191, 224, .2); stroke-width: .55; }
+    .fib-tick { stroke: rgba(197, 216, 238, .7); stroke-width: 1; stroke-linecap: round; }
+    .fib-tick.major { stroke: #f2c879; stroke-width: 1.7; }
+    .fib-hand { stroke-linecap: round; }
+    .fib-hand.hour { stroke: #e3c3ff; stroke-width: 1.6; filter: drop-shadow(0 0 3px rgba(211, 153, 255, .75)); }
+    .fib-hand.minute { stroke: #72e7f2; stroke-width: 1.15; filter: drop-shadow(0 0 3px rgba(99, 230, 242, .7)); }
+    .fib-hand.second { stroke: #ff9a91; stroke-width: .55; }
+    .fib-clock-core { fill: #f8d78e; stroke: #111827; stroke-width: 1; }
+    .fib-clock-label { position: relative; z-index: 1; display: flex; align-items: center; gap: 7px; color: #a9bad0; font: 700 8px 'Courier New', monospace; letter-spacing: .15em; }
+    .fib-clock-label strong { color: #f2d89b; font-size: 9px; text-shadow: 0 0 13px rgba(242,216,155,.32); }
+    .fib-clock-label span { color: #8c9eb7; }
+    .welcome-screen:not(.is-leaving) .fib-clock { animation: fib-clock-arrive .85s .12s both; }
+    @keyframes fib-clock-arrive { from { opacity: 0; transform: scale(.82) rotate(-8deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+    @keyframes welcome-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
     .main-header.unified-bar {
       display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
       padding: 12px 20px; position: sticky; top: 0; z-index: 200;
       background: rgba(10, 15, 31, 0.92); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border-color);
     }
-    .header-brand { flex-shrink: 0; margin-right: 6px; }
-    .logo-text {
-      font-size: 20px; font-weight: 800; letter-spacing: 2px; line-height: 1;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .logo-subtitle { font-size: 9px; color: var(--text-secondary); text-transform: uppercase; }
+    .header-brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; margin-right: 6px; }
+    .logo-image { width: 48px; height: 48px; display: block; object-fit: contain; border-radius: 9px; background: #000; }
+    .logo-text { font-size: 18px; font-weight: 800; letter-spacing: 1px; line-height: 1; color: var(--text-primary); }
+    .logo-subtitle { margin-top: 3px; font-size: 8px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .06em; }
 
     .nav-group { display: flex; align-items: center; gap: 5px; }
     .nav-group label { font-size: 11px; color: var(--text-secondary); white-space: nowrap; }
@@ -73,6 +186,8 @@
       background: rgba(255,255,255,0.05); border: 1px solid rgba(102,126,234,0.2);
       border-radius: 6px; padding: 4px 10px;
     }
+    .time-box { min-width: 154px; }
+    .time-value { color: #b7d9ff; font-size: 10px; letter-spacing: .01em; }
     .info-label { font-size: 9px; color: var(--text-muted); text-transform: uppercase; }
     .info-value { font-size: 12px; font-weight: 700; font-family: 'Courier New', monospace; color: var(--accent); }
 
@@ -94,30 +209,223 @@
     .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
 
     .settings-panel {
-      position: fixed; top: 0; right: -380px; width: 360px; max-width: 100vw; height: 100vh;
-      background: var(--bg-secondary); border-left: 1px solid var(--border-glow);
-      z-index: 1200; transition: right 0.28s ease; display: flex; flex-direction: column;
+      position: fixed; top: 0; right: 0; width: min(440px, 100vw); height: 100dvh;
+      background: linear-gradient(155deg, var(--drawer-start), var(--drawer-end) 70%);
+      border-left: 1px solid var(--drawer-border); box-shadow: -28px 0 90px rgba(0, 0, 0, .32);
+      z-index: 1200; transform: translateX(105%); visibility: hidden;
+      transition: transform .32s cubic-bezier(.2,.8,.2,1), visibility .32s;
+      display: flex; flex-direction: column; isolation: isolate;
     }
-    .settings-panel.open { right: 0; }
-    .settings-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; border-bottom: 1px solid var(--border-color); }
-    .settings-content { padding: 16px 18px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 14px; }
-    .settings-group { border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; }
-    .settings-group legend { font-size: 12px; font-weight: 700; color: var(--primary); padding: 0 6px; }
-    .settings-group label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; margin-bottom: 6px; }
+    .settings-panel::before { content: ''; position: absolute; z-index: -1; top: -110px; right: -120px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(0,229,255,.12), transparent 68%); pointer-events: none; }
+    .settings-panel.open { transform: translateX(0); visibility: visible; }
+    body.settings-open { overflow: hidden; }
+    .settings-backdrop { position: fixed; inset: 0; z-index: 1190; background: rgba(2, 5, 14, .62); backdrop-filter: blur(5px); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s; }
+    .settings-backdrop.open { opacity: 1; visibility: visible; }
+    .settings-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 24px 24px 19px; border-bottom: 1px solid rgba(130, 165, 220, .16); }
+    .settings-heading { min-width: 0; }
+    .settings-eyebrow { display: flex; align-items: center; gap: 8px; color: var(--drawer-accent); font: 700 10px 'Courier New', monospace; letter-spacing: .16em; text-transform: uppercase; }
+    .settings-eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #00f5a0; box-shadow: 0 0 12px #00f5a0; }
+    .settings-header h2 { margin-top: 9px; color: var(--drawer-text); font-size: 23px; letter-spacing: -.035em; }
+    .settings-description { margin-top: 5px; color: var(--drawer-muted); font-size: 12px; line-height: 1.5; }
+    .settings-close { flex: 0 0 38px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; color: var(--drawer-muted); background: rgba(255,255,255,.045); border-color: rgba(150,180,220,.16); font-size: 15px; }
+    .settings-close:hover { color: #fff; background: rgba(255, 91, 120, .15); border-color: rgba(255, 91, 120, .45); }
+    .settings-content { padding: 18px 22px 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 17px; scrollbar-color: rgba(95, 140, 200, .38) transparent; }
+    .settings-summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 15px; border: 1px solid rgba(0, 229, 255, .17); border-radius: 15px; background: linear-gradient(110deg, rgba(0,229,255,.07), rgba(102,126,234,.045)); }
+    .settings-summary strong { display: block; color: var(--drawer-text); font-size: 12px; }
+    .settings-summary small { display: block; margin-top: 4px; color: var(--drawer-muted); font-size: 10px; }
+    .settings-live { flex: 0 0 auto; padding: 5px 8px; border: 1px solid rgba(0,245,160,.25); border-radius: 999px; color: #62edb9; background: rgba(0,245,160,.07); font: 700 9px 'Courier New', monospace; letter-spacing: .08em; }
+    .settings-group { min-width: 0; border: 1px solid rgba(130, 165, 220, .14); border-radius: 16px; padding: 14px; background: rgba(255,255,255,.025); }
+    .settings-group legend { padding: 0 8px; color: var(--drawer-text); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .settings-group legend span { margin-right: 7px; color: var(--drawer-accent); font: 700 10px 'Courier New', monospace; }
+    .settings-toggle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .settings-group .setting-toggle { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 9px; margin: 0; padding: 9px 10px; border: 1px solid rgba(130, 165, 220, .12); border-radius: 11px; background: var(--drawer-surface); cursor: pointer; transition: border-color .18s ease, background .18s ease, transform .18s ease; }
+    .settings-group .setting-toggle:hover { transform: translateY(-1px); border-color: var(--drawer-border); background: var(--drawer-hover); }
+    .setting-name { min-width: 0; color: var(--drawer-text); font-size: 11px; line-height: 1.3; }
+    .setting-name small { display: block; margin-top: 3px; color: var(--drawer-muted); font-size: 9px; }
+    .settings-group .setting-toggle input[type="checkbox"] { appearance: none; flex: 0 0 32px; width: 32px; height: 18px; margin: 0; border: 1px solid #53627a; border-radius: 999px; background: #202b3d; cursor: pointer; position: relative; transition: background .2s, border-color .2s; }
+    .settings-group .setting-toggle input[type="checkbox"]::after { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #94a3b8; transition: transform .2s, background .2s, box-shadow .2s; }
+    .settings-group .setting-toggle input[type="checkbox"]:checked { background: rgba(0, 229, 255, .24); border-color: #27dfff; }
+    .settings-group .setting-toggle input[type="checkbox"]:checked::after { transform: translateX(14px); background: #8af4ff; box-shadow: 0 0 10px rgba(0,229,255,.75); }
+    .settings-group .setting-toggle input[type="checkbox"]:focus-visible, .settings-group input:focus-visible, .settings-group select:focus-visible { outline: 2px solid #56e8ff; outline-offset: 3px; }
+    .settings-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    .settings-group .setting-field { min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: 7px; margin: 0; color: var(--drawer-muted); font-size: 10px; font-weight: 700; letter-spacing: .03em; }
+    .settings-group .setting-field input[type="number"], .settings-group .setting-field select { width: 100%; min-width: 0; height: 39px; padding: 0 11px; border: 1px solid var(--drawer-border); border-radius: 10px; outline: none; background: var(--drawer-field-bg); color: var(--drawer-field-text); font: 600 12px 'Courier New', monospace; }
+    .settings-group .setting-field input[type="number"]:focus, .settings-group .setting-field select:focus { border-color: #42dfff; box-shadow: 0 0 0 3px rgba(66,223,255,.08); }
+    .settings-group .setting-field select { cursor: pointer; }
+    .settings-range { grid-column: 1 / -1; padding: 11px 12px; border: 1px solid rgba(130,165,220,.12); border-radius: 11px; background: var(--drawer-surface); }
+    .settings-range-top { display: flex; justify-content: space-between; align-items: center; color: var(--drawer-muted); font-size: 10px; font-weight: 700; }
+    .settings-range-top output { color: var(--drawer-accent); font: 700 11px 'Courier New', monospace; }
+    .settings-group .setting-field input[type="range"] { width: 100%; margin: 12px 0 2px; accent-color: #31dfff; cursor: pointer; }
     .settings-actions {
       position: sticky; bottom: 0; display: flex; gap: 8px; padding: 10px 0;
-      background: var(--bg-secondary); border-top: 1px solid var(--border-color);
+      margin-top: auto; padding-top: 15px; background: var(--drawer-actions); border-top: 1px solid rgba(130,165,220,.14);
     }
-    .btn-apply, .btn-reset { flex: 1; padding: 9px; border-radius: 6px; font-weight: 700; cursor: pointer; border: none; }
-    .btn-apply { background: var(--accent); color: #05160c; }
-    .btn-reset { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+    .btn-apply, .btn-reset { flex: 1; min-height: 43px; padding: 10px 14px; border-radius: 11px; font-size: 12px; font-weight: 800; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+    .btn-apply { border: 1px solid #6df4e0; color: #04131a; background: linear-gradient(110deg, #5af1dc, #62c9ff); box-shadow: 0 7px 22px rgba(54,218,226,.18); }
+    .btn-apply:hover { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(54,218,226,.3); }
+    .btn-reset { border: 1px solid var(--drawer-border); color: var(--drawer-text); background: var(--drawer-surface); }
+    .btn-reset:hover { background: var(--drawer-hover); }
 
-    .chart-container { max-width: 1600px; margin: 16px auto 0; padding: 0 20px; display: flex; flex-direction: column; gap: 14px; }
+    .chart-container { max-width: 1680px; margin: 16px auto 0; padding: 0 20px; display: flex; flex-direction: column; gap: 14px; }
     .chart-wrapper {
       position: relative; background: rgba(10, 20, 40, 0.85);
       border: 1px solid var(--border-color); border-radius: 10px; padding: 8px;
     }
     .chart-wrapper canvas { display: block; width: 100%; border-radius: 8px; }
+    #waveCanvas { cursor: crosshair; touch-action: none; }
+    .chart-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 3px 8px 8px; }
+    .chart-heading h3 { font-size: 13px; letter-spacing: 0.03em; }
+    .chart-subtitle { display: block; margin-top: 3px; color: var(--text-muted); font: 11px 'Courier New', monospace; }
+    #emaStatus { font-weight: 700; }
+    .chart-legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 14px; color: var(--text-secondary); font: 11px 'Courier New', monospace; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .legend-swatch { display: inline-block; width: 14px; height: 3px; border-radius: 2px; background: currentColor; }
+    .legend-swatch.dashed { height: 0; border-top: 2px dashed currentColor; background: none; }
+    #pnfPanel { background: linear-gradient(145deg, var(--drawer-start), var(--canvas-panel-bg)); }
+    .pnf-topbar { flex-wrap: wrap; gap: 12px; }
+    .pnf-title { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .pnf-badge { padding: 5px 9px; border: 1px solid rgba(102,126,234,.3); border-radius: 999px; background: rgba(102,126,234,.09); }
+    .pnf-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 9px; padding: 12px 14px; border-bottom: 1px solid var(--border-color); }
+    .pnf-stat { padding: 9px 11px; border: 1px solid rgba(102,126,234,.18); border-radius: 8px; background: rgba(255,255,255,.035); }
+    .pnf-stat-label { display: block; color: var(--text-muted); font: 10px 'Courier New', monospace; text-transform: uppercase; letter-spacing: .06em; }
+    .pnf-stat-value { display: block; margin-top: 5px; color: var(--text-primary); font: 700 13px 'Courier New', monospace; }
+    .pnf-studybar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 9px 14px; border-bottom: 1px solid var(--border-color); color: var(--text-secondary); font: 11px 'Courier New', monospace; }
+    .pnf-zoom { display: inline-flex; align-items: center; gap: 7px; margin-left: auto; }
+    .pnf-view-toggle { min-width: 104px; }
+    .pnf-zoom button { min-width: 28px; padding: 4px 7px; }
+    .pnf-zoom input { width: 100px; accent-color: #667eea; }
+    #pnfZoomValue { min-width: 36px; color: var(--text-primary); text-align: right; }
+    .pnf-key { display: inline-flex; align-items: center; gap: 6px; }
+    .pnf-symbol { font-size: 15px; font-weight: 800; }
+    #pnfGrid { height: 480px; overflow: auto; background: var(--canvas-panel-bg); overscroll-behavior: contain; }
+    #pnfCanvas { display: block; max-width: none; }
+    .pnf-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 18px; padding: 12px 14px; color: var(--text-secondary); font-size: 11px; line-height: 1.55; border-top: 1px solid var(--border-color); }
+    .pnf-notes strong { color: var(--text-primary); }
+    @media (min-width: 1100px) {
+      .chart-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; }
+      #priceActionWrapper, #pnfPanel, #momentumWrapper { grid-column: 1 / -1; }
+      .analysis-panel, .fib-panel { max-width: 1640px; margin-left: auto; margin-right: auto; }
+      .main-header.unified-bar { padding-left: clamp(20px, 2.4vw, 40px); padding-right: clamp(20px, 2.4vw, 40px); }
+      #waveCanvas { height: min(52vw, 640px); }
+      .chart-wrapper:not(#priceActionWrapper):not(#momentumWrapper) canvas { height: 190px; }
+    }
+    @media (min-width: 641px) and (max-width: 1099px) {
+      .main-header.unified-bar { gap: 9px 14px; }
+      .header-brand { flex-basis: 100%; }
+      .header-controls { margin-left: auto; }
+      .nav-info { margin-left: auto; }
+      .analysis-panel, .fib-panel { margin-left: 14px; margin-right: 14px; }
+      .chart-container { padding: 0 14px; }
+    }
+    @media (max-width: 640px) {
+      body { padding-bottom: 88px; }
+      .main-header.unified-bar { position: sticky; top: 0; display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 9px 10px; }
+      .header-brand { grid-column: 1; grid-row: 1; margin: 0; }
+      .logo-image { width: 40px; height: 40px; }
+      .logo-text { font-size: 15px; }
+      .logo-subtitle { font-size: 7px; }
+      .main-header > .market-group { grid-column: 1; grid-row: 2; min-width: 0; }
+      .main-header > .market-group label { display: none; }
+      .main-header > .market-group select { width: 100%; min-width: 0; }
+      #pnfTabBtn { grid-column: 2; grid-row: 2; }
+      .main-header > .timeframe-group { grid-column: 2; grid-row: 1; }
+      .main-header > .timeframe-group label { display: none; }
+      .nav-group select, .bar-btn { min-height: 36px; padding: 7px 9px; font-size: 11px; }
+      .nav-info { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+      .time-box { grid-column: 1 / -1; }
+      .info-box { min-width: 0; flex-direction: row; justify-content: space-between; gap: 8px; padding: 6px 9px; }
+      .info-value { max-width: 75%; overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
+      .time-value { max-width: none; font-size: 10px; }
+      .header-controls { grid-column: 1 / -1; grid-row: 4; width: 100%; margin: 0; display: grid; grid-template-columns: auto repeat(5, minmax(0, 1fr)); gap: 6px; }
+      .header-controls .live-indicator { display: flex; align-items: center; justify-content: center; min-height: 34px; padding: 4px 7px; font-size: 9px; }
+      .header-controls .bar-btn { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #settingsToggle { font-size: 0; }
+      #settingsToggle::after { content: '⚙'; font-size: 16px; }
+      #fullscreenToggle { font-size: 10px; }
+      .analysis-panel, .fib-panel { margin: 10px 8px 0; border-radius: 10px; }
+      .panel-header { align-items: flex-start; gap: 8px; padding: 10px 11px; }
+      .panel-header h2 { font-size: 15px; }
+      .panel-header > div { flex-wrap: wrap; justify-content: flex-end; }
+      .panel-content { padding: 11px; }
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .chart-container { gap: 9px; margin-top: 9px; padding: 0 7px; }
+      .chart-wrapper { min-width: 0; border-radius: 9px; padding: 6px; }
+      #waveCanvas { height: 290px; }
+      #marketChart { height: 155px; }
+      #rsiCanvas, #macdCanvas, #stochCanvas { height: 130px; }
+      #volCanvas { height: 100px; }
+      .chart-heading { gap: 6px; padding: 3px 5px 7px; }
+      .chart-heading h3 { font-size: 12px; }
+      .chart-subtitle { font-size: 9px; }
+      .chart-legend { gap: 5px 10px; font-size: 9px; }
+      #pnfGrid { height: 360px; }
+      .pnf-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 9px; }
+      .pnf-studybar { gap: 8px; padding: 9px; }
+      .pnf-zoom { width: 100%; justify-content: flex-start; margin-left: 0; }
+      .pnf-notes { grid-template-columns: 1fr; padding: 10px; }
+      .fib-panel .panel-content { overflow-x: auto; }
+      .fib-table { min-width: 420px; }
+      footer { padding: 7px 10px; }
+      footer > div:first-child { display: none !important; }
+      footer > div:nth-child(2) { display: grid !important; grid-template-columns: 1fr auto; gap: 3px 10px; font-size: 9px !important; text-align: left; }
+      footer > div:nth-child(2) span:first-child { grid-column: 1 / -1; font-size: 9px; }
+      #candleCountdown { justify-self: start; }
+      #historyCount { justify-self: end; }
+    }
+    @media (max-width: 380px) {
+      .header-controls { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .header-controls .live-indicator { font-size: 0; }
+      .header-controls .live-indicator::after { content: '● LIVE'; font-size: 8px; }
+      #invertChartBtn { font-size: 0; }
+      #invertChartBtn::after { content: '↕'; font-size: 16px; }
+      #restartSystem { font-size: 0; }
+      #restartSystem::after { content: '↻'; font-size: 16px; }
+      #fullscreenToggle { font-size: 0; }
+      #fullscreenToggle::after { content: '⛶'; font-size: 16px; }
+      .settings-toggle-grid, .settings-fields { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .welcome-screen { padding: 26px 20px; }
+      .welcome-screen::after { inset: 8px; border-radius: 16px; }
+      .welcome-stage { grid-template-columns: minmax(0, 1fr) minmax(126px, 36%); gap: 8px; width: min(100%, 520px); margin: 16px 0 13px; }
+      .welcome-brand-card, .welcome-clock-card { min-height: 0; border-radius: 16px; }
+      .welcome-brand-card { padding: 7px; }
+      .welcome-logo { width: 100%; max-height: none; }
+      .welcome-clock-card { gap: 4px; padding: 10px 5px; }
+      .fib-clock { width: clamp(112px, 31vw, 145px); }
+      .welcome-kicker { font-size: 8px; letter-spacing: .13em; }
+      .welcome-content h1 { font-size: clamp(25px,8vw,35px); }
+      .welcome-copy { max-width: 310px; }
+      .welcome-launch { width: min(100%,280px); margin-top: 22px; }
+      .welcome-clock time:first-child { font-size: 11px; }
+      .welcome-clock time:last-child { font-size: 7px; }
+    }
+    @media (max-width: 380px) {
+      .welcome-stage { grid-template-columns: minmax(0, 1fr) minmax(108px, 37%); gap: 6px; }
+      .fib-clock { width: clamp(96px, 29vw, 112px); }
+      .welcome-clock-card { padding: 7px 3px; }
+      .fib-clock-label { gap: 4px; font-size: 7px; }
+    }
+    @media (max-height: 650px) {
+      .welcome-stage { margin-top: 10px; margin-bottom: 8px; }
+      .welcome-brand-card, .welcome-clock-card { min-height: 0; }
+      .fib-clock { width: clamp(115px, 13vw, 145px); }
+      .welcome-launch { min-height: 46px; margin-top: 17px; }
+      .welcome-note { margin-top: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .welcome-screen, .welcome-content, .welcome-launch { animation: none; transition: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+    /* Responsive refinements */
+    @media (max-width: 640px) {
+      .chart-heading { align-items: flex-start; flex-direction: column; }
+      .chart-legend { justify-content: flex-start; }
+      .settings-header { padding: 19px 17px 15px; }
+      .settings-content { padding: 15px 15px 18px; }
+      .settings-group { padding: 12px; }
+    }
+    @media (max-width: 360px) { .settings-toggle-grid, .settings-fields { grid-template-columns: 1fr; } }
 
     .fib-table { width: 100%; border-collapse: collapse; font-size: 12px; font-family: 'Courier New', monospace; }
     .fib-table th, .fib-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-color); text-align: left; }
@@ -129,18 +437,71 @@
     }
     @keyframes fastBlink { 0% { opacity: 1; } 100% { opacity: 0.45; } }
     @keyframes flamePulse { 0% { transform: scaleY(0.8); } 100% { transform: scaleY(1.15); } }
-    body.fullscreen-mode .main-header, body.fullscreen-mode footer { display: none; }
-    #chartContainer.fullscreen { width: 100vw; max-width: none; padding: 8px; }
+    body.fullscreen-mode .main-header, body.fullscreen-mode footer,
+    body.fullscreen-mode > .analysis-panel, body.fullscreen-mode > .fib-panel { display: none; }
+    #chartContainer.fullscreen, #chartContainer:fullscreen {
+      position: fixed; inset: 0; z-index: 1100; width: 100vw; height: 100vh; max-width: none;
+      margin: 0; padding: 16px; overflow: auto; overscroll-behavior: contain;
+      background: var(--bg-primary); gap: 14px;
+    }
+    #chartContainer:fullscreen { width: 100%; height: 100%; }
+    .fullscreen-exit { display: none; position: fixed; top: 14px; right: 16px; z-index: 1110; padding: 9px 13px; border-color: rgba(0,229,255,.4); color: #e7fbff; background: rgba(7,15,29,.92); box-shadow: 0 8px 26px rgba(0,0,0,.32); }
+    body.fullscreen-mode .fullscreen-exit { display: inline-flex; align-items: center; gap: 7px; }
+    body.fullscreen-mode #chartContainer { padding-top: 62px; }
+    @media (max-width: 640px) { #chartContainer.fullscreen, #chartContainer:fullscreen { padding: 10px; } body.fullscreen-mode #chartContainer { padding-top: 58px; } .fullscreen-exit { top: 10px; right: 10px; } }
   </style>
 </head>
 <body data-theme="dark">
+  <main id="welcomeScreen" class="welcome-screen" aria-labelledby="welcomeTitle">
+    <div class="welcome-glow" aria-hidden="true"></div>
+    <div class="welcome-content">
+      <p class="welcome-kicker">LIQUIDITY INTELLIGENCE · EST. LIjV</p>
+      <div class="welcome-stage">
+      <div class="welcome-brand-card">
+        <img class="welcome-logo" src="lijv.png" alt="LIjV — Liquidity isn’t just volume">
+      </div>
+      <div class="welcome-clock-card">
+      <div class="fib-clock" role="img" aria-label="Live Fibonacci spiral clock">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="fibClockGradient" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#64e6c6" />
+              <stop offset=".52" stop-color="#76baff" />
+              <stop offset="1" stop-color="#d99aff" />
+            </linearGradient>
+            <clipPath id="fibDialClip"><circle cx="50" cy="50" r="44" /></clipPath>
+          </defs>
+          <circle class="fib-ring" cx="50" cy="50" r="46" />
+          <path class="fib-spiral" clip-path="url(#fibDialClip)" d="M50 50 C50 49.2 50.8 49.2 51.3 49.8 C52.6 51.2 51.9 53.6 50 54.8 C46.4 57.1 41.5 55.1 39.5 51.1 C36.4 44.8 40.2 37.2 46.8 34.8 C56.1 31.4 66.3 37.4 69 47 C72.6 59.9 64 73.2 51 75.6 C34.4 78.6 18.9 67.2 16.4 50.7 C13.3 29.8 27.8 10.6 48.5 8.1 C73.7 5 96.6 22.8 99 48" />
+          <g id="fibClockTicks"></g>
+          <line id="fibHourHand" class="fib-hand hour" x1="50" y1="50" x2="50" y2="37" />
+          <line id="fibMinuteHand" class="fib-hand minute" x1="50" y1="50" x2="50" y2="30" />
+          <line id="fibSecondHand" class="fib-hand second" x1="50" y1="53" x2="50" y2="26" />
+          <circle class="fib-clock-core" cx="50" cy="50" r="2.2" />
+        </svg>
+      </div>
+      <div class="fib-clock-label"><strong>GOLDEN TIME</strong><span>φ · 1.618</span>
+      </div>
+      <span class="clock-card-caption">LOCAL TIME · LIVE</span>
+      <div class="welcome-clock" aria-label="Current date and time">
+        <time id="welcomeTime">--:--:--</time>
+        <time id="welcomeDate">Loading date…</time>
+      </div>
+      </div>
+      </div>
+      <h1 id="welcomeTitle">See beyond the volume.</h1>
+      <p class="welcome-copy">A focused workspace for market structure, momentum and liquidity.</p>
+      <button id="welcomeLaunch" class="welcome-launch" type="button">Open the dashboard <span aria-hidden="true">↗</span></button>
+      <p class="welcome-note">Secure access follows · Built for deliberate decisions</p>
+    </div>
+  </main>
   <header class="main-header unified-bar">
     <div class="header-brand">
-      <h1 class="logo-text">◆ LIjV ◆</h1>
-      <p class="logo-subtitle">Liquidity Intelligence | Fibonacci Precision</p>
+      <img class="logo-image" src="lijv.png" alt="LIjV logo">
+      <div><h1 class="logo-text">LIjV</h1><p class="logo-subtitle">Liquidity isn’t just volume</p></div>
     </div>
 
-    <div class="nav-group">
+    <div class="nav-group market-group">
       <label for="marketSelector">📊 Market</label>
       <select id="marketSelector">
         <option value="XRP-USDT-SWAP">XRP Swap</option>
@@ -159,11 +520,9 @@
 
     <button id="pnfTabBtn" class="bar-btn" type="button">📊 P&amp;F</button>
 
-    <div class="nav-group">
+    <div class="nav-group timeframe-group">
       <label for="timeframeSelector">⏱️ TF</label>
       <select id="timeframeSelector">
-        <option value="5S">5s</option>
-        <option value="30S">30s</option>
         <option value="1">1m</option>
         <option value="5">5m</option>
         <option value="15">15m</option>
@@ -177,14 +536,16 @@
     <div class="nav-info">
       <div class="info-box"><span class="info-label">Price</span><span id="livePrice" class="info-value">--</span></div>
       <div class="info-box"><span class="info-label">Status</span><span id="liveStatus" class="info-value">INIT</span></div>
+      <div class="info-box time-box"><span class="info-label">Local time</span><time id="dashboardDateTime" class="info-value time-value">Loading…</time></div>
     </div>
 
     <div class="header-controls">
       <span class="live-indicator">🟢 LIVE</span>
       <button id="refreshData" class="bar-btn" type="button" title="Refresh">🔄</button>
+      <button id="restartSystem" class="bar-btn" type="button" aria-label="Reload the system and return to the opening page" title="Reload the system and return to the opening page">↻ Home</button>
       <button id="invertChartBtn" class="bar-btn" type="button">🔃 Invert</button>
-      <button id="settingsToggle" class="bar-btn" type="button">⚙️</button>
-      <button id="fullscreenToggle" class="bar-btn" type="button">⛶</button>
+      <button id="settingsToggle" class="bar-btn" type="button" aria-label="Open dashboard settings" aria-controls="settingsPanel" aria-expanded="false">⚙️ Settings</button>
+      <button id="fullscreenToggle" class="bar-btn" type="button" aria-label="Enter chart fullscreen" aria-pressed="false">⛶ Fullscreen</button>
     </div>
   </header>
 
@@ -193,78 +554,170 @@
       <h2>📡 Live Signal Analysis</h2>
       <div style="display:flex;gap:8px;align-items:center;">
         <span id="signalBadge" style="font-size:11px;font-weight:700;color:#ffd93d;">ANALYZING</span>
-        <button id="openHistoryBtn" class="bar-btn" type="button">📜 History</button>
+        <button id="shareHistoryBtn" class="bar-btn" type="button">➦ Export History</button>
       </div>
     </div>
     <div class="panel-content">
       <div id="signalDisplay" style="font-size:13px;margin-bottom:10px;">Calculating signal...</div>
       <div id="signalPreview" style="font-size:12px;color:#a0a0b0;"></div>
+      <div id="confluenceMetrics" class="metrics-grid" aria-live="polite"></div>
       <div id="signalMetrics" class="metrics-grid"></div>
     </div>
   </section>
 
-  <aside id="settingsPanel" class="settings-panel">
+  <div id="settingsBackdrop" class="settings-backdrop" aria-hidden="true"></div>
+  <aside id="settingsPanel" class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" aria-hidden="true" tabindex="-1">
     <div class="settings-header">
-      <h2>Dashboard Settings</h2>
-      <button id="closeSettings" class="bar-btn" type="button">✕</button>
+      <div class="settings-heading">
+        <div class="settings-eyebrow">LIjV · Control Interface</div>
+        <h2 id="settingsTitle">Dashboard setup</h2>
+        <p class="settings-description">Tune your workspace, indicators and display behavior.</p>
+      </div>
+      <button id="closeSettings" class="bar-btn settings-close" type="button" aria-label="Close settings">✕</button>
     </div>
     <div class="settings-content">
+      <div class="settings-summary">
+        <div><strong>Workspace configuration</strong><small>Changes take effect when applied</small></div>
+        <span class="settings-live">● READY</span>
+      </div>
       <fieldset class="settings-group">
-        <legend>📊 Chart Display</legend>
-        <label>Fibonacci <input type="checkbox" id="showFib" checked></label>
-        <label>RSI + Stoch <input type="checkbox" id="showRSI" checked></label>
-        <label>MACD <input type="checkbox" id="showMACD" checked></label>
-        <label>Volume <input type="checkbox" id="showVolume" checked></label>
-        <label>Pitchfork <input type="checkbox" id="showPitchfork" checked></label>
-        <label>Bollinger Bands <input type="checkbox" id="showBB" checked></label>
-        <label>VWAP <input type="checkbox" id="showVWAP" checked></label>
-        <label>FVG Zones <input type="checkbox" id="showFVG" checked></label>
+        <legend><span>01</span> Chart layers</legend>
+        <div class="settings-toggle-grid">
+          <label class="setting-toggle" for="showFib"><span class="setting-name">Fibonacci<small>Retracement levels</small></span><input type="checkbox" id="showFib" checked></label>
+          <label class="setting-toggle" for="showRSI"><span class="setting-name">RSI<small>Momentum panel</small></span><input type="checkbox" id="showRSI" checked></label>
+          <label class="setting-toggle" for="showMACD"><span class="setting-name">MACD<small>Trend momentum</small></span><input type="checkbox" id="showMACD" checked></label>
+          <label class="setting-toggle" for="showVolume"><span class="setting-name">Volume<small>Activity + SMA 20</small></span><input type="checkbox" id="showVolume" checked></label>
+          <label class="setting-toggle" for="showStoch"><span class="setting-name">StochRSI<small>Fast oscillator</small></span><input type="checkbox" id="showStoch" checked></label>
+          <label class="setting-toggle" for="showPitchfork"><span class="setting-name">Pitchfork<small>Swing channels</small></span><input type="checkbox" id="showPitchfork" checked></label>
+          <label class="setting-toggle" for="showBB"><span class="setting-name">Bollinger<small>Volatility bands</small></span><input type="checkbox" id="showBB" checked></label>
+          <label class="setting-toggle" for="showVWAP"><span class="setting-name">VWAP<small>Volume-weighted price</small></span><input type="checkbox" id="showVWAP" checked></label>
+          <label class="setting-toggle" for="showFVG"><span class="setting-name">FVG zones<small>Imbalance regions</small></span><input type="checkbox" id="showFVG" checked></label>
+        </div>
       </fieldset>
       <fieldset class="settings-group">
-        <legend>⚙️ Engine</legend>
-        <label>Poll Interval (s) <input type="number" id="updateInterval" value="15" min="3" max="120"></label>
-        <label>BB Period <input type="number" id="bbPeriod" value="20" min="5" max="100"></label>
-        <label>BB StdDev <input type="number" id="bbStdDev" value="2" min="0.5" max="4" step="0.1"></label>
-        <label>Theme
-          <select id="themeSelect">
-            <option value="dark">Dark</option>
-            <option value="light">Light</option>
-            <option value="blue">Deep Blue</option>
-            <option value="green">Matrix Green</option>
-          </select>
-        </label>
-        <label>Zoom: <span id="zoomDisplay">1.0x</span><input type="range" id="zoomSlider" min="0.4" max="4" step="0.1" value="1"></label>
+        <legend><span>02</span> Engine &amp; appearance</legend>
+        <div class="settings-fields">
+          <label class="setting-field" for="updateInterval">Refresh rate · seconds<input type="number" id="updateInterval" value="15" min="3" max="120"></label>
+          <label class="setting-field" for="bbPeriod">Bollinger period<input type="number" id="bbPeriod" value="20" min="5" max="100"></label>
+          <label class="setting-field" for="bbStdDev">Band deviation<input type="number" id="bbStdDev" value="2" min="0.5" max="4" step="0.1"></label>
+          <label class="setting-field" for="themeSelect">Interface theme
+            <select id="themeSelect">
+              <option value="dark">Dark</option>
+              <option value="light">Light</option>
+              <option value="blue">Deep Blue</option>
+              <option value="green">Matrix Green</option>
+            </select>
+          </label>
+          <div class="setting-field settings-range">
+            <div class="settings-range-top"><label for="zoomSlider">Chart zoom</label><output id="zoomDisplay" for="zoomSlider">1.0×</output></div>
+            <input type="range" id="zoomSlider" min="0.4" max="4" step="0.1" value="1" aria-label="Chart zoom">
+          </div>
+        </div>
       </fieldset>
       <div class="settings-actions">
-        <button id="applySettings" class="btn-apply" type="button">✓ Apply</button>
-        <button id="resetSettings" class="btn-reset" type="button">🔄 Reset</button>
+        <button id="applySettings" class="btn-apply" type="button">Apply configuration</button>
+        <button id="resetSettings" class="btn-reset" type="button">Reset defaults</button>
       </div>
     </div>
   </aside>
 
   <main class="chart-container" id="chartContainer">
-    <div class="chart-wrapper"><canvas id="waveCanvas" width="1400" height="520"></canvas></div>
-
-    <section id="pnfPanel" style="display:none;background:rgba(10,15,31,0.94);border:1px solid var(--border-color);border-radius:12px;overflow:hidden;">
-      <div class="panel-header">
-        <div style="display:flex;gap:10px;align-items:center;">
-          <strong>📊 Point &amp; Figure</strong>
-          <span id="pnfSignalBadge" style="font-size:11px;font-family:monospace;color:#667eea;">BUILDING</span>
-          <button id="sharePNFBtn" class="bar-btn" type="button">➦ Share to Sheet</button>
+    <button id="fullscreenExit" class="bar-btn fullscreen-exit" type="button" aria-label="Exit chart fullscreen">✕ Exit fullscreen</button>
+    <div class="chart-wrapper" id="priceActionWrapper">
+      <div class="chart-heading">
+        <div><h3>Price Action · EMA Crossover</h3><span id="emaStatus" class="chart-subtitle">Waiting for market data…</span></div>
+        <div class="chart-legend">
+          <span class="legend-item" style="color:#00e5ff"><i class="legend-swatch"></i><span id="ema20Legend">EMA 20</span></span>
+          <span class="legend-item" style="color:#ff9f43"><i class="legend-swatch"></i><span id="ema50Legend">EMA 50</span></span>
+          <span class="legend-item" style="color:#ff007f"><i class="legend-swatch"></i><span id="vwapLegend">VWAP</span></span>
+          <span class="legend-item" style="color:#93c5fd"><i class="legend-swatch dashed"></i>Bollinger Bands</span>
+          <span class="legend-item" style="color:#a78bfa"><i class="legend-swatch dashed"></i>Andrews Pitchfork</span>
+          <span class="legend-item" style="color:#2dd4bf"><i class="legend-swatch"></i>Bull candle</span>
+          <span class="legend-item" style="color:#fb7185"><i class="legend-swatch"></i>Bear candle</span>
         </div>
-        <span id="pnfInfo" style="font-size:11px;font-family:monospace;color:#667eea;"></span>
       </div>
-      <div id="pnfGrid" style="padding:10px;height:420px;overflow:auto;font-family:monospace;">Waiting for market data…</div>
+      <canvas id="waveCanvas" width="1400" height="520"></canvas>
+    </div>
+
+    <section id="pnfPanel" style="display:none;border:1px solid var(--border-color);border-radius:12px;overflow:hidden;">
+      <div class="panel-header pnf-topbar">
+        <div class="pnf-title">
+          <strong>📊 Point &amp; Figure Study · ATR 14 × 1.0 · 3-box reversal</strong>
+          <span id="pnfSignalBadge" class="pnf-badge" style="font-size:11px;font-family:monospace;color:#667eea;">BUILDING</span>
+        </div>
+        <button id="sharePNFBtn" class="bar-btn" type="button">➦ Export P&amp;F Matrix</button>
+      </div>
+      <div class="pnf-summary">
+        <div class="pnf-stat"><span class="pnf-stat-label">Box size · ATR based</span><span id="pnfBoxStat" class="pnf-stat-value">—</span></div>
+        <div class="pnf-stat"><span class="pnf-stat-label">Active column</span><span id="pnfColumnStat" class="pnf-stat-value">—</span></div>
+        <div class="pnf-stat"><span class="pnf-stat-label">Column range</span><span id="pnfRangeStat" class="pnf-stat-value">—</span></div>
+        <div class="pnf-stat"><span class="pnf-stat-label">Pattern read</span><span id="pnfPatternStat" class="pnf-stat-value">Waiting…</span></div>
+      </div>
+      <div class="pnf-studybar">
+        <span class="pnf-key"><b class="pnf-symbol" style="color:#34d399">X</b> Rising column · demand</span>
+        <span class="pnf-key"><b class="pnf-symbol" style="color:#fb7185">O</b> Falling column · supply</span>
+        <span id="pnfInfo">Waiting for market data…</span>
+        <button id="pnfViewToggle" class="bar-btn pnf-view-toggle" type="button" aria-pressed="false">View: X / O</button>
+        <div class="pnf-zoom" aria-label="P and F chart zoom controls">
+          <button id="pnfZoomOut" class="bar-btn" type="button" aria-label="Zoom out">−</button>
+          <input id="pnfZoomSlider" type="range" min="0.7" max="3" step="0.1" value="1" aria-label="Chart zoom">
+          <button id="pnfZoomIn" class="bar-btn" type="button" aria-label="Zoom in">+</button>
+          <span id="pnfZoomValue">1.0×</span>
+          <button id="pnfZoomFit" class="bar-btn" type="button">Fit</button>
+        </div>
+      </div>
+      <div id="pnfGrid" aria-label="Scrollable Point and Figure price chart"><canvas id="pnfCanvas" aria-label="Point and Figure chart"></canvas></div>
+      <div class="pnf-notes">
+        <div><strong>Method:</strong> Wilder-smoothed ATR(14) sets a 1.0×ATR box size; each reversal requires 3 boxes. The active column follows the latest OHLC candle.</div>
+        <div><strong>Signals:</strong> Double and triple top/bottom breakouts are scanned across alternating columns and shown as study context, not as standalone trade instructions.</div>
+      </div>
     </section>
 
-    <div class="chart-wrapper"><canvas id="marketChart" width="1400" height="360"></canvas></div>
-    <div class="chart-wrapper"><canvas id="rsiCanvas" width="1400" height="140"></canvas></div>
-    <div class="chart-wrapper"><canvas id="macdCanvas" width="1400" height="140"></canvas></div>
-    <div class="chart-wrapper"><canvas id="volCanvas" width="1400" height="110"></canvas></div>
+    <div class="chart-wrapper" id="momentumWrapper">
+      <div class="chart-heading"><div><h3>Price Momentum</h3><span class="chart-subtitle">Close-price movement</span></div></div>
+      <canvas id="marketChart" width="1400" height="240"></canvas>
+    </div>
+    <div class="chart-wrapper" id="rsiWrapper">
+      <div class="chart-heading">
+        <div><h3>RSI Confluence · 8 / 55</h3><span id="rsiStatus" class="chart-subtitle">Upper 70 · Mid 50 · Lower 30</span></div>
+        <div class="chart-legend">
+          <span class="legend-item" style="color:#ffd93d"><i class="legend-swatch"></i>RSI 8</span>
+          <span class="legend-item" style="color:#38bdf8"><i class="legend-swatch"></i>RSI 55</span>
+        </div>
+      </div>
+      <canvas id="rsiCanvas" width="1400" height="160"></canvas>
+    </div>
+    <div class="chart-wrapper" id="macdWrapper">
+      <div class="chart-heading">
+        <div><h3>MACD · 12 / 26 / 9</h3><span id="macdStatus" class="chart-subtitle">Zero line · MACD · Signal · Histogram</span></div>
+        <div class="chart-legend">
+          <span class="legend-item" style="color:#4dc3ff"><i class="legend-swatch"></i>MACD</span>
+          <span class="legend-item" style="color:#ffb86c"><i class="legend-swatch dashed"></i>Signal</span>
+        </div>
+      </div>
+      <canvas id="macdCanvas" width="1400" height="160"></canvas>
+    </div>
+    <div class="chart-wrapper" id="stochWrapper">
+      <div class="chart-heading">
+        <div><h3>StochRSI · 14 / 14 / 3 / 3</h3><span id="stochStatus" class="chart-subtitle">Upper 80 · Mid 50 · Lower 20</span></div>
+        <div class="chart-legend">
+          <span class="legend-item" style="color:#c084fc"><i class="legend-swatch"></i>%K</span>
+          <span class="legend-item" style="color:#38bdf8"><i class="legend-swatch"></i>%D</span>
+        </div>
+      </div>
+      <canvas id="stochCanvas" width="1400" height="160"></canvas>
+    </div>
+    <div class="chart-wrapper" id="volWrapper">
+      <div class="chart-heading">
+        <div><h3>Volume · SMA 20</h3><span id="volStatus" class="chart-subtitle">Per-candle volume with 20-bar average</span></div>
+        <div class="chart-legend"><span class="legend-item" style="color:#ffd93d"><i class="legend-swatch"></i>Vol SMA 20</span></div>
+      </div>
+      <canvas id="volCanvas" width="1400" height="110"></canvas>
+    </div>
   </main>
 
   <section class="fib-panel">
-    <div class="panel-header"><h2>🎯 Fibonacci &amp; Price Levels</h2></div>
+    <div class="panel-header"><h2 id="fibHeader">🎯 Fibonacci &amp; Price Levels</h2></div>
     <div class="panel-content">
       <table class="fib-table">
         <thead><tr><th>Level</th><th>Price</th><th>Distance</th></tr></thead>
@@ -288,13 +741,14 @@
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;font-size:12px;color:#a0a0b0;">
       <span>🫀 Dr. Eugine Protocol | Surgical Price Intelligence</span>
-      <span id="candleCountdown">--:--</span>
-      <button id="shareHistoryBtn" class="bar-btn" type="button">➦ Export History</button>
+      <span id="candleCountdown">Candle closes in --:--</span>
+      <span id="historyCount">History: 0 entries</span>
     </div>
   </footer>
 
   <script>
     const HISTORY_KEY = 'fib_signal_history_v1';
+    const LAST_HIST_KEY = 'fib_last_hist_sig_v2';
 
     function updateLetters(move, rsi, bbWidth, candles) {
       const L = document.getElementById('letter-L');
@@ -325,8 +779,8 @@
     }
 
     window.PNF = (() => {
-      const REVERSAL = 3, ATR_PERIOD = 14, ATR_MULT = 0.5, MAX_COLS = 60;
-      let cols = [], boxSize = null, lastHash = '';
+      const REVERSAL = 3, ATR_PERIOD = 14, ATR_MULT = 1.0, MAX_COLS = 60;
+      let cols = [], signals = [], boxSize = null, lastHash = '', chartZoom = 1, numericView = false, lastRenderedColumnKey = null;
 
       function atr(candles) {
         if (candles.length < ATR_PERIOD + 1) return null;
@@ -335,80 +789,237 @@
           const h = +candles[i][2], l = +candles[i][3], pc = +candles[i - 1][4];
           trs.push(Math.max(h - l, Math.abs(h - pc), Math.abs(l - pc)));
         }
-        return trs.slice(-ATR_PERIOD).reduce((a, b) => a + b, 0) / ATR_PERIOD;
+        let value = trs.slice(0, ATR_PERIOD).reduce((a, b) => a + b, 0) / ATR_PERIOD;
+        for (let i = ATR_PERIOD; i < trs.length; i++) value = (value * (ATR_PERIOD - 1) + trs[i]) / ATR_PERIOD;
+        return value;
       }
 
       function build(candles, bs) {
         cols = [];
-        let dir = 'X', lastBox = Math.floor(+candles[0][4] / bs) * bs;
-        let cur = [lastBox];
+        let dir = 'X', lastBoxIndex = Math.floor(+candles[0][4] / bs), columnStartTime = candles[0][0];
+        let cur = [lastBoxIndex];
         for (let i = 1; i < candles.length; i++) {
-          const h = +candles[i][2], l = +candles[i][3];
+          const highIndex = Math.floor(+candles[i][2] / bs), lowIndex = Math.floor(+candles[i][3] / bs);
           if (dir === 'X') {
-            while (lastBox + bs <= h) { lastBox += bs; cur.push(lastBox); }
-            if (lastBox - REVERSAL * bs >= l) {
-              cols.push({ dir: 'X', boxes: cur.slice() });
+            while (lastBoxIndex < highIndex) { lastBoxIndex++; cur.push(lastBoxIndex); }
+            if (lowIndex <= lastBoxIndex - REVERSAL) {
+              cols.push({ dir: 'X', boxes: cur.map(index => index * bs), startTime: columnStartTime });
               dir = 'O'; cur = [];
-              lastBox -= bs;
-              while (lastBox >= l) { cur.push(lastBox); lastBox -= bs; }
-              lastBox += bs;
-              if (cols.length > MAX_COLS) cols.shift();
+              columnStartTime = candles[i][0];
+              lastBoxIndex--;
+              while (lastBoxIndex >= lowIndex) { cur.push(lastBoxIndex); lastBoxIndex--; }
+              lastBoxIndex++;
             }
           } else {
-            while (lastBox - bs >= l) { lastBox -= bs; cur.push(lastBox); }
-            if (lastBox + REVERSAL * bs <= h) {
-              cols.push({ dir: 'O', boxes: cur.slice() });
+            while (lastBoxIndex > lowIndex) { lastBoxIndex--; cur.push(lastBoxIndex); }
+            if (lastBoxIndex + REVERSAL <= highIndex) {
+              cols.push({ dir: 'O', boxes: cur.map(index => index * bs), startTime: columnStartTime });
               dir = 'X'; cur = [];
-              lastBox += bs;
-              while (lastBox <= h) { cur.push(lastBox); lastBox += bs; }
-              lastBox -= bs;
-              if (cols.length > MAX_COLS) cols.shift();
+              columnStartTime = candles[i][0];
+              lastBoxIndex++;
+              while (lastBoxIndex <= highIndex) { cur.push(lastBoxIndex); lastBoxIndex++; }
+              lastBoxIndex--;
             }
           }
         }
-        if (cur.length) cols.push({ dir, boxes: cur });
+        if (cur.length) cols.push({ dir, boxes: cur.map(index => index * bs), startTime: columnStartTime });
+        if (cols.length > MAX_COLS) cols = cols.slice(-MAX_COLS);
+      }
+
+      function analyzeSignals() {
+        signals = [];
+        for (let i = 2; i < cols.length; i++) {
+          const prior = cols[i - 2], current = cols[i];
+          if (current.dir === 'X' && prior.dir === 'X' && Math.max(...current.boxes) > Math.max(...prior.boxes)) {
+            signals.push({ col: i, type: 'Double Top Breakout', bullish: true, price: Math.max(...current.boxes) });
+          } else if (current.dir === 'O' && prior.dir === 'O' && Math.min(...current.boxes) < Math.min(...prior.boxes)) {
+            signals.push({ col: i, type: 'Double Bottom Breakdown', bullish: false, price: Math.min(...current.boxes) });
+          }
+          if (i >= 4 && current.dir === 'X') {
+            const tops = [cols[i - 4], cols[i - 2], current].filter(column => column.dir === 'X').map(column => Math.max(...column.boxes));
+            if (tops.length === 3 && tops[2] > tops[1] && tops[1] > tops[0]) {
+              signals.push({ col: i, type: 'Triple Top Breakout', bullish: true, price: tops[2] });
+            }
+          }
+          if (i >= 4 && current.dir === 'O') {
+            const bottoms = [cols[i - 4], cols[i - 2], current].filter(column => column.dir === 'O').map(column => Math.min(...column.boxes));
+            if (bottoms.length === 3 && bottoms[2] < bottoms[1] && bottoms[1] < bottoms[0]) {
+              signals.push({ col: i, type: 'Triple Bottom Breakdown', bullish: false, price: bottoms[2] });
+            }
+          }
+        }
       }
 
       function render() {
         const el = document.getElementById('pnfGrid');
         const info = document.getElementById('pnfInfo');
         const badge = document.getElementById('pnfSignalBadge');
-        if (!el || !cols.length) return;
+        const canvas = document.getElementById('pnfCanvas');
+        const boxStat = document.getElementById('pnfBoxStat');
+        const columnStat = document.getElementById('pnfColumnStat');
+        const rangeStat = document.getElementById('pnfRangeStat');
+        const patternStat = document.getElementById('pnfPatternStat');
+        if (!el || !canvas || !cols.length || !boxSize) return;
+        const themeStyles = getComputedStyle(document.body);
+        const canvasBg = themeStyles.getPropertyValue('--canvas-panel-bg').trim() || '#080d18';
+        const canvasText = themeStyles.getPropertyValue('--canvas-text').trim() || '#a0a9bd';
+        const canvasTextMuted = themeStyles.getPropertyValue('--canvas-text-muted').trim() || '#738198';
+        const canvasGrid = themeStyles.getPropertyValue('--canvas-grid').trim() || 'rgba(147,164,190,.14)';
+        const canvasGridStrong = themeStyles.getPropertyValue('--canvas-grid-strong').trim() || 'rgba(147,164,190,.28)';
+        const canvasColumnHighlight = themeStyles.getPropertyValue('--canvas-column-highlight').trim() || 'rgba(52,211,153,.045)';
 
         const prices = cols.flatMap(c => c.boxes);
         const maxP = Math.max(...prices), minP = Math.min(...prices);
-        const levels = [];
-        for (let p = maxP; p >= minP - 1e-9; p = +(p - boxSize).toFixed(8)) levels.push(+p.toFixed(8));
-
         const lastCol = cols.at(-1);
-        if (badge) badge.textContent = lastCol.dir === 'X' ? '▲ DEMAND' : '▼ SUPPLY';
-        if (info) info.textContent = `Box: ${boxSize.toFixed(4)} | Cols: ${cols.length}`;
+        const lastSig = signals.at(-1) || null;
+        const xBoxCount = cols.filter(column => column.dir === 'X').reduce((sum, column) => sum + column.boxes.length, 0);
+        const oBoxCount = cols.filter(column => column.dir === 'O').reduce((sum, column) => sum + column.boxes.length, 0);
+        const lastHigh = Math.max(...lastCol.boxes), lastLow = Math.min(...lastCol.boxes);
+        const priorSameDirection = cols.slice(0, -1).reverse().find(column => column.dir === lastCol.dir);
+        let pattern = 'First observed column';
+        if (priorSameDirection) {
+          const priorExtreme = lastCol.dir === 'X' ? Math.max(...priorSameDirection.boxes) : Math.min(...priorSameDirection.boxes);
+          const currentExtreme = lastCol.dir === 'X' ? lastHigh : lastLow;
+          const brokeOut = lastCol.dir === 'X' ? currentExtreme > priorExtreme + boxSize * 0.25 : currentExtreme < priorExtreme - boxSize * 0.25;
+          const held = Math.abs(currentExtreme - priorExtreme) <= boxSize * 0.25;
+          pattern = brokeOut
+            ? (lastCol.dir === 'X' ? 'Prior X high exceeded' : 'Prior O low exceeded')
+            : held
+              ? (lastCol.dir === 'X' ? 'Testing prior X high' : 'Testing prior O low')
+              : (lastCol.dir === 'X' ? 'Below prior X high' : 'Above prior O low');
+        }
+        if (badge) {
+          badge.textContent = lastCol.dir === 'X' ? '▲ X COLUMN · DEMAND' : '▼ O COLUMN · SUPPLY';
+          badge.style.color = lastCol.dir === 'X' ? '#34d399' : '#fb7185';
+        }
+        if (boxStat) boxStat.textContent = `${boxSize.toFixed(4)} · ${REVERSAL}-box reversal`;
+        if (columnStat) columnStat.textContent = `${lastCol.dir} · ${lastCol.boxes.length} boxes`;
+        if (rangeStat) rangeStat.textContent = `${lastLow.toFixed(4)} – ${lastHigh.toFixed(4)}`;
+        if (patternStat) {
+          patternStat.textContent = lastSig ? `${lastSig.type} @ ${lastSig.price.toFixed(4)}` : pattern;
+          patternStat.style.color = lastSig ? (lastSig.bullish ? '#34d399' : '#fb7185') : pattern.includes('exceeded') ? '#34d399' : '#dbeafe';
+        }
+        if (info) info.textContent = `ATR(${ATR_PERIOD}) × ${ATR_MULT} · ${cols.length} columns · X boxes ${xBoxCount} · O boxes ${oBoxCount} · ${signals.length} patterns`;
+        const viewToggle = document.getElementById('pnfViewToggle');
+        if (viewToggle) {
+          viewToggle.textContent = numericView ? 'View: Numbers' : 'View: X / O';
+          viewToggle.setAttribute('aria-pressed', String(numericView));
+          viewToggle.title = numericView ? 'Switch chart marks back to X and O' : 'Switch chart marks to numbered box counts';
+        }
 
-        let html = '<table style="border-collapse:collapse;font-size:11px;"><tr><th style="position:sticky;left:0;background:#0f1629;padding:3px 6px;">Price</th>';
-        cols.forEach((c, i) => { html += `<th style="padding:3px 5px;color:${c.dir==='X'?'#00ff88':'#ff4466'};">C${i+1}</th>`; });
-        html += '</tr>';
+        const rowCount = Math.max(1, Math.ceil((maxP - minP) / boxSize) + 1);
+        const axisWidth = 94, headerHeight = 32, rightPad = 20;
+        const availableWidth = Math.max(280, el.clientWidth || 900);
+        const availableHeight = Math.max(280, el.clientHeight || 480);
+        // Fit all retained columns at the default zoom; zooming in may expand beyond the viewport.
+        const fittedColumnWidth = Math.max(12, (availableWidth - axisWidth - rightPad) / cols.length);
+        const fittedRowHeight = Math.max(8, Math.min(18, (availableHeight - headerHeight - 18) / rowCount));
+        const columnWidth = fittedColumnWidth * chartZoom;
+        const rowHeight = fittedRowHeight * chartZoom;
+        const chartWidth = Math.max(availableWidth, axisWidth + cols.length * columnWidth + rightPad);
+        const chartHeight = headerHeight + rowCount * rowHeight + 20;
+        const wasAtRight = el.scrollWidth <= el.clientWidth || el.scrollLeft + el.clientWidth >= el.scrollWidth - 28;
+        const previousScrollLeft = el.scrollLeft;
+        const latestColumn = cols.at(-1);
+        const latestColumnKey = `${latestColumn.dir}:${latestColumn.startTime}`;
+        canvas.width = chartWidth;
+        canvas.height = chartHeight;
+        canvas.style.width = `${chartWidth}px`;
+        canvas.style.height = `${chartHeight}px`;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, chartWidth, chartHeight);
+        ctx.fillStyle = canvasBg;
+        ctx.fillRect(0, 0, chartWidth, chartHeight);
 
-        levels.slice(0, 80).forEach(lvl => {
-          html += `<tr><td style="position:sticky;left:0;background:#0d0e12;padding:2px 6px;color:#667eea;">${lvl.toFixed(4)}</td>`;
-          cols.forEach(c => {
-            const hit = c.boxes.some(b => Math.abs(b - lvl) < boxSize * 0.5);
-            html += `<td style="padding:2px 5px;text-align:center;color:${hit?(c.dir==='X'?'#00ff88':'#ff4466'):'#223'};">${hit ? c.dir : '·'}</td>`;
+        ctx.fillStyle = canvasBg;
+        ctx.fillRect(0, 0, chartWidth, headerHeight);
+        ctx.fillStyle = canvasText;
+        ctx.font = '10px monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText('PRICE', 12, 20);
+        ctx.fillText('COLUMN →', axisWidth + 4, 20);
+        ctx.strokeStyle = canvasGridStrong;
+        ctx.beginPath();
+        ctx.moveTo(0, headerHeight);
+        ctx.lineTo(chartWidth, headerHeight);
+        ctx.stroke();
+
+        for (let row = 0; row < rowCount; row++) {
+          const y = headerHeight + row * rowHeight;
+          const price = maxP - row * boxSize;
+          const major = row % 5 === 0;
+          ctx.beginPath();
+          ctx.strokeStyle = major ? canvasGridStrong : canvasGrid;
+          ctx.lineWidth = 1;
+          ctx.moveTo(axisWidth, y + rowHeight);
+          ctx.lineTo(chartWidth, y + rowHeight);
+          ctx.stroke();
+          if (major || row === rowCount - 1) {
+            ctx.fillStyle = canvasText;
+            ctx.textAlign = 'right';
+            ctx.font = '10px monospace';
+            ctx.fillText(price.toFixed(4), axisWidth - 10, y + rowHeight * 0.68);
+          }
+        }
+
+        ctx.fillStyle = canvasColumnHighlight;
+        ctx.fillRect(axisWidth + (cols.length - 1) * columnWidth, headerHeight, columnWidth, chartHeight - headerHeight);
+        cols.forEach((column, columnIndex) => {
+          const centerX = axisWidth + columnIndex * columnWidth + columnWidth / 2;
+          const isX = column.dir === 'X';
+          const color = isX ? '#34d399' : '#fb7185';
+          const isCurrent = columnIndex === cols.length - 1;
+          ctx.strokeStyle = canvasGrid;
+          ctx.beginPath();
+          ctx.moveTo(centerX, headerHeight);
+          ctx.lineTo(centerX, chartHeight - 20);
+          ctx.stroke();
+          if (columnIndex % 5 === 0 || isCurrent) {
+            ctx.fillStyle = isCurrent ? canvasText : canvasTextMuted;
+            ctx.font = isCurrent ? 'bold 10px monospace' : '9px monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(`C${columnIndex + 1}`, centerX, 20);
+          }
+          ctx.fillStyle = color;
+          column.boxes.forEach((price, boxIndex) => {
+            const row = Math.max(0, Math.min(rowCount - 1, Math.round((maxP - price) / boxSize)));
+            const y = headerHeight + row * rowHeight + rowHeight * 0.76;
+            const mark = numericView ? String(boxIndex + 1) : column.dir;
+            const fitFont = numericView
+              ? Math.max(6, Math.min(13, rowHeight * 0.78, columnWidth * 0.72 / Math.max(mark.length * 0.62, 1)))
+              : Math.max(8, Math.min(15, rowHeight * 0.82));
+            ctx.font = `bold ${fitFont}px monospace`;
+            ctx.textAlign = 'center';
+            ctx.fillText(mark, centerX, y);
           });
-          html += '</tr>';
         });
-        html += '</table>';
-        el.innerHTML = html;
+        ctx.fillStyle = canvasBg;
+        ctx.fillRect(0, headerHeight, axisWidth - 1, chartHeight - headerHeight);
+        ctx.strokeStyle = canvasGridStrong;
+        ctx.beginPath(); ctx.moveTo(axisWidth, headerHeight); ctx.lineTo(axisWidth, chartHeight); ctx.stroke();
+        for (let row = 0; row < rowCount; row += 5) {
+          ctx.fillStyle = canvasText;
+          ctx.textAlign = 'right';
+          ctx.font = '10px monospace';
+          ctx.fillText((maxP - row * boxSize).toFixed(4), axisWidth - 10, headerHeight + row * rowHeight + rowHeight * 0.68);
+        }
+        const maxScrollLeft = Math.max(0, el.scrollWidth - el.clientWidth);
+        const columnsChanged = lastRenderedColumnKey !== null && latestColumnKey !== lastRenderedColumnKey;
+        if (lastRenderedColumnKey === null || (columnsChanged && wasAtRight)) el.scrollLeft = maxScrollLeft;
+        else el.scrollLeft = Math.min(previousScrollLeft, maxScrollLeft);
+        lastRenderedColumnKey = latestColumnKey;
       }
 
       function update(candles) {
         if (!candles || candles.length < ATR_PERIOD + 2) return;
         const last = candles.at(-1);
-        const hash = `${candles.length}_${last[0]}_${last[4]}`;
+        const hash = `${candles.length}_${last[0]}_${last[2]}_${last[3]}_${last[4]}`;
         if (hash === lastHash) return;
         lastHash = hash;
         const rawAtr = atr(candles) || 0.01;
         boxSize = Math.max(1e-6, +(rawAtr * ATR_MULT).toPrecision(4));
         build(candles, boxSize);
+        analyzeSignals();
         const panel = document.getElementById('pnfPanel');
         if (panel && panel.style.display !== 'none') render();
       }
@@ -423,7 +1034,27 @@
         return out;
       }
 
-      return { update, forceRender: render, getMatrix };
+      function getSignal() {
+        const lastCol = cols.at(-1);
+        if (!lastCol) return null;
+        return { bullish: lastCol.dir === 'X', direction: lastCol.dir, boxes: lastCol.boxes.length, latestPattern: signals.at(-1) || null };
+      }
+
+      function setZoom(value) {
+        chartZoom = Math.max(0.7, Math.min(3, Number(value) || 1));
+        const slider = document.getElementById('pnfZoomSlider');
+        const label = document.getElementById('pnfZoomValue');
+        if (slider) slider.value = chartZoom;
+        if (label) label.textContent = `${chartZoom.toFixed(1)}×`;
+        render();
+      }
+
+      function toggleNumericView() {
+        numericView = !numericView;
+        render();
+      }
+
+      return { update, forceRender: render, getMatrix, getSignal, getSignals: () => signals.slice(), setZoom, toggleNumericView };
     })();
 
     const MarketDashboard = (() => {
@@ -435,11 +1066,13 @@
       const rCtx = rsiCanvas.getContext('2d');
       const macdCanvas = document.getElementById('macdCanvas');
       const dCtx = macdCanvas.getContext('2d');
+      const stochCanvas = document.getElementById('stochCanvas');
+      const sCtx = stochCanvas.getContext('2d');
       const volCanvas = document.getElementById('volCanvas');
       const vCtx = volCanvas.getContext('2d');
 
-      const state = { candles: [], zoom: 1, inverted: false, pollTimer: null };
-      const settings = { interval: 15, showFib: true, showRSI: true, showMACD: true, showVolume: true, showBB: true, showVWAP: true, showFVG: true, bbPeriod: 20, bbStdDev: 2 };
+      const state = { candles: [], zoom: 1, inverted: false, pollTimer: null, cursor: null };
+      const settings = { interval: 15, showFib: true, showRSI: true, showMACD: true, showStoch: true, showVolume: true, showPitchfork: true, showBB: true, showVWAP: true, showFVG: true, bbPeriod: 20, bbStdDev: 2 };
 
       function ema(period, arr) {
         if (arr.length < period) return arr.map(() => null);
@@ -454,9 +1087,44 @@
         return out;
       }
 
+      function sma(period, arr) {
+        return arr.map((_, i) => {
+          if (i < period - 1) return null;
+          let sum = 0;
+          for (let j = i - period + 1; j <= i; j++) sum += arr[j];
+          return sum / period;
+        });
+      }
+
+      function calcBB(closes, period, stdDev) {
+        const upper = [], lower = [], mid = [];
+        for (let i = 0; i < closes.length; i++) {
+          if (i < period - 1) { upper.push(null); lower.push(null); mid.push(null); continue; }
+          const window = closes.slice(i - period + 1, i + 1);
+          const mean = window.reduce((sum, value) => sum + value, 0) / period;
+          const variance = window.reduce((sum, value) => sum + (value - mean) ** 2, 0) / period;
+          const deviation = Math.sqrt(variance);
+          mid.push(mean);
+          upper.push(mean + stdDev * deviation);
+          lower.push(mean - stdDev * deviation);
+        }
+        return { upper, mid, lower };
+      }
+
+      function calcVWAP(candles) {
+        let cumulativePV = 0, cumulativeVolume = 0;
+        return candles.map(candle => {
+          const typicalPrice = (+candle[2] + +candle[3] + +candle[4]) / 3;
+          const volume = +candle[5] || 0;
+          cumulativePV += typicalPrice * volume;
+          cumulativeVolume += volume;
+          return cumulativeVolume > 0 ? cumulativePV / cumulativeVolume : typicalPrice;
+        });
+      }
+
       function calcRSI(closes, period = 14) {
-        if (closes.length <= period) return closes.map(() => 50);
-        const out = new Array(period).fill(50);
+        if (closes.length <= period) return closes.map(() => null);
+        const out = new Array(period).fill(null);
         let g = 0, l = 0;
         for (let i = 1; i <= period; i++) {
           const diff = closes[i] - closes[i - 1];
@@ -473,26 +1141,185 @@
         return out;
       }
 
-      function priceToY(p, h, minP, scale) {
-        return state.inverted ? 24 + (p - minP) * scale : h - 24 - (p - minP) * scale;
+      function calcStochRSI(closes, rsiPeriod = 14, stochPeriod = 14, smoothK = 3, smoothD = 3) {
+        const rsi = calcRSI(closes, rsiPeriod);
+        const raw = rsi.map((value, i) => {
+          if (i < rsiPeriod + stochPeriod - 1) return null;
+          const window = rsi.slice(i - stochPeriod + 1, i + 1);
+          const low = Math.min(...window), high = Math.max(...window);
+          return high === low ? 50 : ((value - low) / (high - low)) * 100;
+        });
+        const smooth = (values, period) => values.map((value, i) => {
+          if (value === null || i < period - 1) return null;
+          const window = values.slice(i - period + 1, i + 1);
+          return window.some(item => item === null) ? null : window.reduce((sum, item) => sum + item, 0) / period;
+        });
+        const k = smooth(raw, smoothK);
+        return { k, d: smooth(k, smoothD) };
       }
 
-      function draw() {
+      function findPivots(candles) {
+        const pivots = [];
+        for (let i = 2; i < candles.length - 2; i++) {
+          const high = +candles[i][2], low = +candles[i][3];
+          const isHigh = high >= +candles[i - 1][2] && high >= +candles[i - 2][2] && high > +candles[i + 1][2] && high > +candles[i + 2][2];
+          const isLow = low <= +candles[i - 1][3] && low <= +candles[i - 2][3] && low < +candles[i + 1][3] && low < +candles[i + 2][3];
+          if (isHigh) pivots.push({ index: i, price: high, type: 'H' });
+          if (isLow) pivots.push({ index: i, price: low, type: 'L' });
+        }
+        const alternating = [];
+        pivots.sort((a, b) => a.index - b.index).forEach(pivot => {
+          const previous = alternating.at(-1);
+          if (!previous || previous.type !== pivot.type) alternating.push(pivot);
+          else if ((pivot.type === 'H' && pivot.price > previous.price) || (pivot.type === 'L' && pivot.price < previous.price)) alternating[alternating.length - 1] = pivot;
+        });
+        return alternating;
+      }
+
+      function drawOscillatorFrame(ctx, canvas, levels, labels) {
+        const W = canvas.width, H = canvas.height;
+        const themeStyles = getComputedStyle(document.body);
+        const canvasBg = themeStyles.getPropertyValue('--canvas-bg').trim() || '#070c18';
+        const canvasText = themeStyles.getPropertyValue('--canvas-text').trim() || '#a0a9bd';
+        const canvasGrid = themeStyles.getPropertyValue('--canvas-grid').trim() || 'rgba(150,170,205,.14)';
+        const canvasGridStrong = themeStyles.getPropertyValue('--canvas-grid-strong').trim() || 'rgba(147,164,190,.28)';
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = canvasBg;
+        ctx.fillRect(0, 0, W, H);
+        const top = 14, bottom = H - 20, right = W - 118;
+        ctx.font = '11px monospace';
+        levels.forEach((level, index) => {
+          const y = bottom - (level / 100) * (bottom - top);
+          ctx.beginPath();
+          ctx.setLineDash(index === 1 ? [] : [5, 5]);
+          ctx.strokeStyle = index === 1 ? canvasGridStrong : canvasGrid;
+          ctx.lineWidth = index === 1 ? 1.2 : 1;
+          ctx.moveTo(12, y);
+          ctx.lineTo(right, y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = canvasText;
+          ctx.textAlign = 'left';
+          ctx.fillText(labels[index], right + 8, y + 4);
+        });
+        return { left: 12, right, top, bottom };
+      }
+
+      function drawOscillatorLine(ctx, values, canvas, bounds, color, width = 2) {
+        ctx.beginPath();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        let started = false;
+        values.forEach((value, i) => {
+          if (value === null || !Number.isFinite(value)) { started = false; return; }
+          const x = bounds.left + (i / Math.max(values.length - 1, 1)) * (bounds.right - bounds.left);
+          const y = bounds.bottom - (value / 100) * (bounds.bottom - bounds.top);
+          if (!started) { ctx.moveTo(x, y); started = true; }
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+
+      function priceToY(p, h, minP, scale) {
+        const top = 42, bottom = 24;
+        return state.inverted ? top + (p - minP) * scale : h - bottom - (p - minP) * scale;
+      }
+
+      function draw(options = {}) {
         const candles = state.candles;
         if (!candles.length) return;
+        const themeStyles = getComputedStyle(document.body);
+        const canvasBg = themeStyles.getPropertyValue('--canvas-bg').trim() || '#070c18';
+        const canvasText = themeStyles.getPropertyValue('--canvas-text').trim() || '#a0a9bd';
+        const canvasGrid = themeStyles.getPropertyValue('--canvas-grid').trim() || 'rgba(150,170,205,.14)';
+        const canvasGridStrong = themeStyles.getPropertyValue('--canvas-grid-strong').trim() || 'rgba(147,164,190,.28)';
+        const canvasPillBg = themeStyles.getPropertyValue('--canvas-pill-bg').trim() || '#e8eefc';
+        const canvasPillText = themeStyles.getPropertyValue('--canvas-pill-text').trim() || '#101827';
+        const canvasCursorBg = themeStyles.getPropertyValue('--canvas-cursor-bg').trim() || 'rgba(15,22,41,.95)';
+        const canvasFibLabel = themeStyles.getPropertyValue('--canvas-fib-label').trim() || '#ffd700';
+        const canvasPriceLine = themeStyles.getPropertyValue('--canvas-price-line').trim() || 'rgba(255,255,255,.72)';
+        const canvasMomentum = themeStyles.getPropertyValue('--canvas-momentum').trim() || '#00ffff';
+        document.getElementById('rsiWrapper').style.display = settings.showRSI ? 'block' : 'none';
+        document.getElementById('macdWrapper').style.display = settings.showMACD ? 'block' : 'none';
+        document.getElementById('stochWrapper').style.display = settings.showStoch ? 'block' : 'none';
+        document.getElementById('volWrapper').style.display = settings.showVolume ? 'block' : 'none';
         const visible = candles.slice(-Math.max(20, Math.floor(80 / state.zoom)));
+        const allCloses = candles.map(c => +c[4]);
+        const visibleOffset = candles.length - visible.length;
         const closes = visible.map(c => +c[4]);
         const highs = visible.map(c => +c[2]);
         const lows = visible.map(c => +c[3]);
         const vols = visible.map(c => +c[5]);
         const maxP = Math.max(...highs), minP = Math.min(...lows);
         const range = Math.max(maxP - minP, 1e-6);
+        const allPivots = findPivots(candles);
+        const forkAnchors = allPivots.length >= 3 ? allPivots.slice(-3) : [];
+        let pitchforkSignal = null;
+        const validFork = forkAnchors.length === 3
+          && forkAnchors[0].index < forkAnchors[1].index
+          && forkAnchors[1].index < forkAnchors[2].index
+          && forkAnchors[0].type === forkAnchors[2].type
+          && forkAnchors[0].type !== forkAnchors[1].type;
+        if (validFork) {
+          const [a, b, c] = forkAnchors;
+          const medianEndIndex = (b.index + c.index) / 2;
+          const medianEndPrice = (b.price + c.price) / 2;
+          const slope = (medianEndPrice - a.price) / Math.max(medianEndIndex - a.index, 1);
+          const medianNow = a.price + slope * (candles.length - 1 - a.index);
+          const lastPrice = allCloses.at(-1);
+          pitchforkSignal = {
+            bullish: lastPrice >= medianNow,
+            distancePct: medianNow ? Math.abs((lastPrice - medianNow) / medianNow) * 100 : 0,
+            anchors: [a, b, c],
+            slope
+          };
+        }
+
+        const latestHighPivot = [...allPivots].reverse().find(pivot => pivot.type === 'H');
+        const latestLowPivot = [...allPivots].reverse().find(pivot => pivot.type === 'L');
+        const hasSwingPair = latestHighPivot && latestLowPivot && latestHighPivot.price > latestLowPivot.price;
+        const fibHigh = hasSwingPair ? latestHighPivot.price : maxP;
+        const fibLow = hasSwingPair ? latestLowPivot.price : minP;
+        const fibRange = Math.max(fibHigh - fibLow, 1e-6);
+        const fibSource = hasSwingPair ? 'Swing Pivots' : 'Visible Range';
 
         // 1. Main Chart
         const W = waveCanvas.width, H = waveCanvas.height;
-        const scale = (H - 48) / range, cW = W / visible.length;
+        const plotLeft = 76, plotRight = W - 62, plotWidth = plotRight - plotLeft;
+        const scale = (H - 66) / range, cW = plotWidth / visible.length;
         wCtx.clearRect(0, 0, W, H);
-        wCtx.fillStyle = '#070c18'; wCtx.fillRect(0, 0, W, H);
+        wCtx.fillStyle = canvasBg; wCtx.fillRect(0, 0, W, H);
+
+        wCtx.font = '11px monospace';
+        wCtx.textAlign = 'right';
+        for (let tick = 0; tick <= 4; tick++) {
+          const price = minP + (range * tick) / 4;
+          const y = priceToY(price, H, minP, scale);
+          wCtx.beginPath();
+          wCtx.strokeStyle = canvasGrid;
+          wCtx.lineWidth = 1;
+          wCtx.moveTo(plotLeft, y);
+          wCtx.lineTo(plotRight, y);
+          wCtx.stroke();
+          wCtx.fillStyle = canvasText;
+          wCtx.fillText(price.toFixed(4), W - 8, y + 4);
+        }
+        for (let tick = 0; tick <= 4; tick++) {
+          const index = Math.round((tick / 4) * (visible.length - 1));
+          const x = plotLeft + index * cW + cW * 0.5;
+          wCtx.beginPath();
+          wCtx.strokeStyle = canvasGrid;
+          wCtx.moveTo(x, 42);
+          wCtx.lineTo(x, H - 24);
+          wCtx.stroke();
+          const stamp = +visible[index][0];
+          const date = new Date(stamp < 1e12 ? stamp * 1000 : stamp);
+          wCtx.fillStyle = canvasText;
+          wCtx.font = '10px monospace';
+          wCtx.textAlign = tick === 0 ? 'left' : tick === 4 ? 'right' : 'center';
+          wCtx.fillText(Number.isNaN(date.getTime()) ? '' : date.toLocaleString([], { month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' }), x, H - 7);
+        }
+        wCtx.textAlign = 'left';
 
         if (settings.showFVG) {
           for (let i = 1; i < visible.length - 1; i++) {
@@ -500,53 +1327,218 @@
             const c3H = +visible[i + 1][2], c3L = +visible[i + 1][3];
             if (c3L > c1H) {
               const y1 = priceToY(c3L, H, minP, scale), y2 = priceToY(c1H, H, minP, scale);
-              wCtx.fillStyle = 'rgba(0,255,136,0.10)';
-              wCtx.fillRect(i * cW, Math.min(y1, y2), W - i * cW, Math.abs(y2 - y1));
+              wCtx.fillStyle = state.inverted ? 'rgba(255,68,102,0.10)' : 'rgba(0,255,136,0.10)';
+              wCtx.fillRect(plotLeft + i * cW, Math.min(y1, y2), plotRight - (plotLeft + i * cW), Math.abs(y2 - y1));
             } else if (c1L > c3H) {
               const y1 = priceToY(c1L, H, minP, scale), y2 = priceToY(c3H, H, minP, scale);
-              wCtx.fillStyle = 'rgba(255,68,102,0.10)';
-              wCtx.fillRect(i * cW, Math.min(y1, y2), W - i * cW, Math.abs(y2 - y1));
+              wCtx.fillStyle = state.inverted ? 'rgba(0,255,136,0.10)' : 'rgba(255,68,102,0.10)';
+              wCtx.fillRect(plotLeft + i * cW, Math.min(y1, y2), plotRight - (plotLeft + i * cW), Math.abs(y2 - y1));
             }
           }
         }
 
         if (settings.showFib) {
           [0, 0.382, 0.5, 0.618, 1].forEach(r => {
-            const p = maxP - r * range;
+            const p = fibHigh - r * fibRange;
             const y = priceToY(p, H, minP, scale);
             wCtx.strokeStyle = 'rgba(255,215,0,0.35)';
-            wCtx.beginPath(); wCtx.moveTo(0, y); wCtx.lineTo(W, y); wCtx.stroke();
-            wCtx.fillStyle = '#ffd700'; wCtx.font = '11px monospace';
-            wCtx.fillText(`${r} (${p.toFixed(4)})`, 8, y - 4);
+            wCtx.beginPath(); wCtx.moveTo(plotLeft, y); wCtx.lineTo(plotRight, y); wCtx.stroke();
+            wCtx.fillStyle = canvasFibLabel; wCtx.font = '10px monospace';
+            wCtx.fillText(`${r} · ${p.toFixed(4)}`, plotLeft + 5, y - 4);
+          });
+        }
+
+        const bbAll = calcBB(allCloses, settings.bbPeriod, settings.bbStdDev);
+        const bbUpper = bbAll.upper.slice(visibleOffset), bbLower = bbAll.lower.slice(visibleOffset);
+        const bbMid = bbAll.mid.slice(visibleOffset);
+        const bbWidthPct = Number.isFinite(bbUpper.at(-1)) && Number.isFinite(bbLower.at(-1)) && Number.isFinite(bbMid.at(-1)) && bbMid.at(-1) !== 0
+          ? (bbUpper.at(-1) - bbLower.at(-1)) / bbMid.at(-1)
+          : range / Math.max(closes.at(-1), 1e-6);
+        if (settings.showBB) {
+          [[bbUpper, '#93c5fd'], [bbLower, '#93c5fd']].forEach(([values, color]) => {
+            wCtx.beginPath(); wCtx.strokeStyle = color; wCtx.lineWidth = 1.3; wCtx.setLineDash([5, 4]);
+            let started = false;
+            values.forEach((value, i) => {
+              if (!Number.isFinite(value)) { started = false; return; }
+              const x = plotLeft + i * cW + cW * 0.5, y = priceToY(value, H, minP, scale);
+              if (!started) { wCtx.moveTo(x, y); started = true; } else wCtx.lineTo(x, y);
+            });
+            wCtx.stroke(); wCtx.setLineDash([]);
           });
         }
 
         visible.forEach((c, i) => {
           const o = +c[1], h = +c[2], l = +c[3], cl = +c[4];
           const bull = cl >= o;
-          const x = i * cW + cW * 0.5;
-          wCtx.strokeStyle = bull ? '#26a69a' : '#ef5350';
+          const x = plotLeft + i * cW + cW * 0.5;
+          wCtx.strokeStyle = bull ? '#2dd4bf' : '#fb7185';
+          wCtx.lineWidth = 1.4;
           wCtx.beginPath(); wCtx.moveTo(x, priceToY(h, H, minP, scale)); wCtx.lineTo(x, priceToY(l, H, minP, scale)); wCtx.stroke();
           const yO = priceToY(o, H, minP, scale), yC = priceToY(cl, H, minP, scale);
-          wCtx.fillStyle = bull ? '#26a69a' : '#ef5350';
-          wCtx.fillRect(i * cW + 2, Math.min(yO, yC), Math.max(cW - 4, 2), Math.max(Math.abs(yC - yO), 2));
+          wCtx.fillStyle = bull ? '#2dd4bf' : '#fb7185';
+          wCtx.fillRect(plotLeft + i * cW + 2, Math.min(yO, yC), Math.max(cW - 4, 2), Math.max(Math.abs(yC - yO), 2));
         });
 
-        const e20 = ema(20, closes), e50 = ema(50, closes);
-        [[e20, '#00e5ff'], [e50, '#ff6d00']].forEach(([arr, col]) => {
-          wCtx.strokeStyle = col; wCtx.lineWidth = 1.6; wCtx.beginPath();
+        const e20 = ema(20, allCloses).slice(visibleOffset), e50 = ema(50, allCloses).slice(visibleOffset);
+        [[e20, '#00e5ff', 2.8], [e50, '#ff9f43', 2.5]].forEach(([arr, col, lineWidth]) => {
+          wCtx.strokeStyle = col; wCtx.lineWidth = lineWidth; wCtx.beginPath();
+          let started = false;
           arr.forEach((v, i) => {
-            if (v === null) return;
-            const x = i * cW + cW * 0.5, y = priceToY(v, H, minP, scale);
-            i === 0 ? wCtx.moveTo(x, y) : wCtx.lineTo(x, y);
+            if (v === null) { started = false; return; }
+            const x = plotLeft + i * cW + cW * 0.5, y = priceToY(v, H, minP, scale);
+            if (!started) { wCtx.moveTo(x, y); started = true; }
+            else wCtx.lineTo(x, y);
           });
           wCtx.stroke();
         });
 
+        const vwapAll = calcVWAP(candles);
+        const vwapVisible = vwapAll.slice(visibleOffset);
+        const vwapLast = vwapAll.at(-1) ?? closes.at(-1);
+        document.getElementById('vwapLegend').textContent = `VWAP · ${vwapLast.toFixed(4)}`;
+        if (settings.showVWAP) {
+          wCtx.beginPath(); wCtx.strokeStyle = '#ff007f'; wCtx.lineWidth = 1.8;
+          vwapVisible.forEach((value, i) => {
+            const x = plotLeft + i * cW + cW * 0.5, y = priceToY(value, H, minP, scale);
+            if (i === 0) wCtx.moveTo(x, y); else wCtx.lineTo(x, y);
+          });
+          wCtx.stroke();
+        }
+
+        if (settings.showPitchfork && pitchforkSignal) {
+          const [a, b, c] = pitchforkSignal.anchors;
+          const slope = pitchforkSignal.slope;
+          const forkColor = slope >= 0 ? '#a78bfa' : '#f0abfc';
+          const medianAt = index => a.price + slope * (index - a.index);
+          const lineStartIndex = Math.max(visibleOffset, a.index);
+          const lineEndIndex = candles.length - 1 + 4;
+          const drawForkLine = (startPriceAtA, color, width, dashed = false) => {
+            const startPrice = startPriceAtA + slope * (lineStartIndex - a.index);
+            const endPrice = startPriceAtA + slope * (lineEndIndex - a.index);
+            wCtx.beginPath(); wCtx.strokeStyle = color; wCtx.lineWidth = width;
+            wCtx.setLineDash(dashed ? [7, 5] : []);
+            wCtx.moveTo(plotLeft + (lineStartIndex - visibleOffset) * cW + cW * 0.5, priceToY(startPrice, H, minP, scale));
+            wCtx.lineTo(plotLeft + (lineEndIndex - visibleOffset) * cW + cW * 0.5, priceToY(endPrice, H, minP, scale));
+            wCtx.stroke(); wCtx.setLineDash([]);
+          };
+          const railBAtA = b.price - slope * (b.index - a.index);
+          const railCAtA = c.price - slope * (c.index - a.index);
+          wCtx.save();
+          wCtx.beginPath(); wCtx.rect(plotLeft, 42, plotWidth, H - 66); wCtx.clip();
+          wCtx.beginPath();
+          wCtx.fillStyle = 'rgba(167,139,250,.07)';
+          wCtx.moveTo(plotLeft, priceToY(medianAt(lineStartIndex), H, minP, scale));
+          wCtx.lineTo(plotRight, priceToY(medianAt(lineEndIndex), H, minP, scale));
+          wCtx.lineTo(plotRight, priceToY(railBAtA + slope * (lineEndIndex - a.index), H, minP, scale));
+          wCtx.lineTo(plotLeft, priceToY(railBAtA + slope * (lineStartIndex - a.index), H, minP, scale));
+          wCtx.closePath(); wCtx.fill();
+          drawForkLine(a.price, forkColor, 2.4);
+          drawForkLine(railBAtA, 'rgba(167,139,250,.82)', 1.5, true);
+          drawForkLine(railCAtA, 'rgba(167,139,250,.82)', 1.5, true);
+
+          const visibleAnchors = [a, b, c].map((pivot, index) => ({ pivot, index })).filter(({ pivot }) => pivot.index >= visibleOffset);
+          wCtx.beginPath(); wCtx.strokeStyle = 'rgba(230,220,255,.82)'; wCtx.lineWidth = 1.5; wCtx.setLineDash([3, 4]);
+          visibleAnchors.forEach(({ pivot }, index) => {
+            const x = plotLeft + (pivot.index - visibleOffset) * cW + cW * 0.5;
+            const y = priceToY(pivot.price, H, minP, scale);
+            if (index === 0) wCtx.moveTo(x, y); else wCtx.lineTo(x, y);
+          });
+          wCtx.stroke(); wCtx.setLineDash([]);
+          visibleAnchors.forEach(({ pivot, index }) => {
+            const x = plotLeft + (pivot.index - visibleOffset) * cW + cW * 0.5;
+            const y = priceToY(pivot.price, H, minP, scale);
+            const isHigh = pivot.type === 'H';
+            const color = isHigh ? '#fbbf24' : '#22d3ee';
+            wCtx.beginPath(); wCtx.fillStyle = 'rgba(8,13,24,.94)'; wCtx.arc(x, y, 9, 0, Math.PI * 2); wCtx.fill();
+            wCtx.strokeStyle = color; wCtx.lineWidth = 2.2; wCtx.stroke();
+            wCtx.beginPath(); wCtx.fillStyle = color; wCtx.arc(x, y, 4, 0, Math.PI * 2); wCtx.fill();
+            wCtx.fillStyle = color; wCtx.font = 'bold 9px monospace'; wCtx.textAlign = 'center';
+            wCtx.fillText(`P${index + 1} ${pivot.type} ${pivot.price.toFixed(4)}`, x, Math.max(50, Math.min(isHigh ? y - 13 : y + 20, H - 30)));
+          });
+          wCtx.fillStyle = forkColor; wCtx.font = 'bold 10px monospace'; wCtx.textAlign = 'left';
+          wCtx.fillText('ANDREWS PITCHFORK · PRIOR SWINGS', Math.max(plotLeft + 6, plotRight - 224), 56);
+          wCtx.restore();
+        }
+
+        let lastCross = null;
+        for (let i = 1; i < visible.length; i++) {
+          if (e20[i - 1] === null || e50[i - 1] === null || e20[i] === null || e50[i] === null) continue;
+          const wasAbove = e20[i - 1] >= e50[i - 1], isAbove = e20[i] >= e50[i];
+          if (wasAbove !== isAbove) lastCross = { index: i, bullish: isAbove };
+        }
+        const e20Last = e20.at(-1) ?? closes.at(-1), e50Last = e50.at(-1) ?? closes.at(-1);
+        const currentBullish = e20Last >= e50Last;
+        const crossText = lastCross
+          ? `${lastCross.bullish ? 'GOLDEN' : 'DEATH'} CROSS · ${visible.length - 1 - lastCross.index} bars ago`
+          : 'No crossover in visible range';
+        const emaStatus = document.getElementById('emaStatus');
+        emaStatus.textContent = `EMA20 ${currentBullish ? '>' : '<'} EMA50 · ${currentBullish ? 'BULLISH' : 'BEARISH'} · ${crossText}`;
+        emaStatus.style.color = currentBullish ? '#00e5ff' : '#ff9f43';
+        document.getElementById('ema20Legend').textContent = `EMA 20 · ${e20Last.toFixed(4)}`;
+        document.getElementById('ema50Legend').textContent = `EMA 50 · ${e50Last.toFixed(4)}`;
+        if (lastCross) {
+          const x = plotLeft + lastCross.index * cW + cW * 0.5;
+          const y = priceToY(e20[lastCross.index], H, minP, scale);
+          wCtx.beginPath();
+          wCtx.fillStyle = lastCross.bullish ? '#00e5ff' : '#ff9f43';
+          wCtx.arc(x, y, 5, 0, Math.PI * 2);
+          wCtx.fill();
+          wCtx.strokeStyle = canvasBg;
+          wCtx.lineWidth = 2;
+          wCtx.stroke();
+          wCtx.fillStyle = lastCross.bullish ? '#00e5ff' : '#ff9f43';
+          wCtx.font = 'bold 10px monospace';
+          wCtx.fillText(lastCross.bullish ? 'GOLDEN CROSS' : 'DEATH CROSS', Math.min(x + 8, plotRight - 110), Math.max(14, y - 9));
+        }
+
+        const lastPriceY = priceToY(closes.at(-1), H, minP, scale);
+        wCtx.save();
+        wCtx.setLineDash([6, 4]);
+        wCtx.strokeStyle = canvasPriceLine;
+        wCtx.lineWidth = 1;
+        wCtx.beginPath(); wCtx.moveTo(plotLeft, lastPriceY); wCtx.lineTo(plotRight, lastPriceY); wCtx.stroke();
+        wCtx.setLineDash([]);
+        wCtx.fillStyle = canvasPillBg;
+        wCtx.fillRect(plotRight + 3, lastPriceY - 10, W - plotRight - 6, 20);
+        wCtx.fillStyle = canvasPillText;
+        wCtx.font = 'bold 10px monospace';
+        wCtx.textAlign = 'center';
+        wCtx.fillText(closes.at(-1).toFixed(4), plotRight + (W - plotRight) / 2, lastPriceY + 4);
+        wCtx.restore();
+
+        if (state.cursor) {
+          const cursorX = Math.max(plotLeft, Math.min(plotRight, state.cursor.x));
+          const cursorY = Math.max(42, Math.min(H - 24, state.cursor.y));
+          const candleIndex = Math.max(0, Math.min(visible.length - 1, Math.floor((cursorX - plotLeft) / cW)));
+          const cursorPrice = state.inverted
+            ? minP + (cursorY - 42) / scale
+            : minP + (H - 24 - cursorY) / scale;
+          const cursorDate = +visible[candleIndex][0];
+          const cursorTime = new Date(cursorDate < 1e12 ? cursorDate * 1000 : cursorDate);
+          wCtx.save();
+          wCtx.strokeStyle = 'rgba(235,242,255,0.72)';
+          wCtx.lineWidth = 1;
+          wCtx.setLineDash([4, 4]);
+          wCtx.beginPath(); wCtx.moveTo(cursorX, 42); wCtx.lineTo(cursorX, H - 24); wCtx.moveTo(plotLeft, cursorY); wCtx.lineTo(plotRight, cursorY); wCtx.stroke();
+          wCtx.setLineDash([]);
+          wCtx.fillStyle = canvasPillBg;
+          wCtx.fillRect(plotRight + 3, cursorY - 10, W - plotRight - 6, 20);
+          wCtx.fillStyle = canvasPillText;
+          wCtx.font = 'bold 10px monospace';
+          wCtx.textAlign = 'center';
+          wCtx.fillText(cursorPrice.toFixed(4), plotRight + (W - plotRight) / 2, cursorY + 4);
+          wCtx.fillStyle = canvasCursorBg;
+          wCtx.fillRect(Math.max(plotLeft, Math.min(cursorX - 56, plotRight - 112)), H - 22, 112, 16);
+          wCtx.fillStyle = canvasText;
+          wCtx.textAlign = 'center';
+          wCtx.fillText(Number.isNaN(cursorTime.getTime()) ? `Bar ${candleIndex + 1}` : cursorTime.toLocaleString(), Math.max(plotLeft + 56, Math.min(cursorX, plotRight - 56)), H - 10);
+          wCtx.restore();
+        }
+
         // 2. ECG / Momentum Monitor (single draw)
         mCtx.clearRect(0, 0, marketCanvas.width, marketCanvas.height);
-        mCtx.fillStyle = '#030812'; mCtx.fillRect(0, 0, marketCanvas.width, marketCanvas.height);
-        mCtx.strokeStyle = '#00ffff'; mCtx.lineWidth = 2; mCtx.beginPath();
+        mCtx.fillStyle = canvasBg; mCtx.fillRect(0, 0, marketCanvas.width, marketCanvas.height);
+        mCtx.strokeStyle = canvasMomentum; mCtx.lineWidth = 2; mCtx.beginPath();
         closes.forEach((p, i) => {
           const x = (i / Math.max(closes.length - 1, 1)) * marketCanvas.width;
           const y = marketCanvas.height - 20 - ((p - minP) / range) * (marketCanvas.height - 40);
@@ -555,64 +1547,173 @@
         mCtx.stroke();
 
         // 3. RSI
-        const rsiArr = calcRSI(closes, 14);
-        rCtx.clearRect(0, 0, rsiCanvas.width, rsiCanvas.height);
-        rCtx.fillStyle = '#070c18'; rCtx.fillRect(0, 0, rsiCanvas.width, rsiCanvas.height);
-        rCtx.strokeStyle = '#ffd93d'; rCtx.lineWidth = 1.8; rCtx.beginPath();
-        rsiArr.forEach((v, i) => {
-          const x = (i / Math.max(rsiArr.length - 1, 1)) * rsiCanvas.width;
-          const y = rsiCanvas.height - (v / 100) * rsiCanvas.height;
-          i === 0 ? rCtx.moveTo(x, y) : rCtx.lineTo(x, y);
-        });
-        rCtx.stroke();
+        const rsi8All = calcRSI(allCloses, 8);
+        const rsi55All = calcRSI(allCloses, 55);
+        const rsi8 = rsi8All.slice(visibleOffset);
+        const rsi55 = rsi55All.slice(visibleOffset);
+        const rsiBounds = drawOscillatorFrame(rCtx, rsiCanvas, [70, 50, 30], ['UPPER 70', 'MID 50', 'LOWER 30']);
+        drawOscillatorLine(rCtx, rsi8, rsiCanvas, rsiBounds, '#ffd93d', 2.4);
+        drawOscillatorLine(rCtx, rsi55, rsiCanvas, rsiBounds, '#38bdf8', 2);
+        const rsi8Last = rsi8.at(-1) ?? 50, rsi55Last = rsi55.at(-1) ?? 50;
+        document.getElementById('rsiStatus').textContent = `Upper 70 · Mid 50 · Lower 30 · RSI 8 ${rsi8Last.toFixed(1)} · RSI 55 ${rsi55Last.toFixed(1)}`;
 
         // 4. MACD
-        const macdLine = ema(12, closes).map((v, i) => (v !== null && ema(26, closes)[i] !== null) ? v - ema(26, closes)[i] : 0);
-        const maxM = Math.max(...macdLine.map(Math.abs), 1e-6);
+        const ema12 = ema(12, allCloses), ema26 = ema(26, allCloses);
+        const macdLineAll = ema12.map((value, i) => value === null || ema26[i] === null ? null : value - ema26[i]);
+        const firstMacdIndex = macdLineAll.findIndex(value => value !== null);
+        const validMacd = firstMacdIndex < 0 ? [] : macdLineAll.slice(firstMacdIndex);
+        const validSignal = ema(9, validMacd);
+        const signalLineAll = new Array(macdLineAll.length).fill(null);
+        validSignal.forEach((value, i) => { signalLineAll[firstMacdIndex + i] = value; });
+        const macdLine = macdLineAll.slice(visibleOffset);
+        const signalLine = signalLineAll.slice(visibleOffset);
+        const histogram = macdLine.map((value, i) => value === null || signalLine[i] === null ? null : value - signalLine[i]);
+        const maxM = Math.max(...macdLine.filter(Number.isFinite).map(Math.abs), ...signalLine.filter(Number.isFinite).map(Math.abs), ...histogram.filter(Number.isFinite).map(Math.abs), 1e-6);
+        const macdTop = 14, macdBottom = macdCanvas.height - 18, macdMid = (macdTop + macdBottom) / 2;
         dCtx.clearRect(0, 0, macdCanvas.width, macdCanvas.height);
-        dCtx.fillStyle = '#070c18'; dCtx.fillRect(0, 0, macdCanvas.width, macdCanvas.height);
-        macdLine.forEach((v, i) => {
-          const x = i * (macdCanvas.width / macdLine.length);
-          const hBar = (Math.abs(v) / maxM) * (macdCanvas.height * 0.45);
-          const mid = macdCanvas.height * 0.5;
-          dCtx.fillStyle = v >= 0 ? '#00ff88' : '#ff4466';
-          dCtx.fillRect(x, v >= 0 ? mid - hBar : mid, Math.max(macdCanvas.width / macdLine.length - 1, 1), hBar);
+        dCtx.fillStyle = canvasBg; dCtx.fillRect(0, 0, macdCanvas.width, macdCanvas.height);
+        dCtx.font = '11px monospace';
+        dCtx.strokeStyle = canvasGridStrong;
+        dCtx.beginPath(); dCtx.moveTo(12, macdMid); dCtx.lineTo(macdCanvas.width - 58, macdMid); dCtx.stroke();
+        dCtx.fillStyle = canvasText; dCtx.textAlign = 'right';
+        dCtx.fillText('0', macdCanvas.width - 8, macdMid - 4);
+        const macdScale = (macdBottom - macdTop) * 0.46 / maxM;
+        const macdStep = (macdCanvas.width - 70) / Math.max(histogram.length, 1);
+        histogram.forEach((value, i) => {
+          if (value === null) return;
+          const x = 12 + i * macdStep;
+          const barHeight = Math.abs(value) * macdScale;
+          dCtx.fillStyle = value >= 0 ? 'rgba(0,255,136,0.72)' : 'rgba(255,68,102,0.72)';
+          dCtx.fillRect(x, value >= 0 ? macdMid - barHeight : macdMid, Math.max(macdStep - 1, 1), barHeight);
         });
+        const drawMacdLine = (values, color, lineWidth, dashed = false) => {
+          dCtx.beginPath(); dCtx.strokeStyle = color; dCtx.lineWidth = lineWidth;
+          dCtx.setLineDash(dashed ? [6, 4] : []);
+          let started = false;
+          values.forEach((value, i) => {
+            if (value === null) { started = false; return; }
+            const x = 12 + (i / Math.max(values.length - 1, 1)) * (macdCanvas.width - 70);
+            const y = macdMid - value * macdScale;
+            if (!started) { dCtx.moveTo(x, y); started = true; }
+            else dCtx.lineTo(x, y);
+          });
+          dCtx.stroke(); dCtx.setLineDash([]);
+        };
+        drawMacdLine(macdLine, '#4dc3ff', 2.2);
+        drawMacdLine(signalLine, '#ffb86c', 1.8, true);
+        const macdLast = macdLine.at(-1), signalLast = signalLine.at(-1);
+        document.getElementById('macdStatus').textContent = `Zero line · MACD ${macdLast?.toFixed(4) ?? '--'} · Signal ${signalLast?.toFixed(4) ?? '--'} · Histogram ${histogram.at(-1)?.toFixed(4) ?? '--'}`;
 
-        // 5. Volume
+        // 5. StochRSI
+        const stochAll = calcStochRSI(allCloses, 14, 14, 3, 3);
+        const stoch = { k: stochAll.k.slice(visibleOffset), d: stochAll.d.slice(visibleOffset) };
+        const stochBounds = drawOscillatorFrame(sCtx, stochCanvas, [80, 50, 20], ['UPPER 80', 'MID 50', 'LOWER 20']);
+        const overboughtY = stochBounds.bottom - (80 / 100) * (stochBounds.bottom - stochBounds.top);
+        const oversoldY = stochBounds.bottom - (20 / 100) * (stochBounds.bottom - stochBounds.top);
+        sCtx.fillStyle = 'rgba(255,68,102,0.07)';
+        sCtx.fillRect(stochBounds.left, stochBounds.top, stochBounds.right - stochBounds.left, overboughtY - stochBounds.top);
+        sCtx.fillStyle = 'rgba(0,255,136,0.06)';
+        sCtx.fillRect(stochBounds.left, oversoldY, stochBounds.right - stochBounds.left, stochBounds.bottom - oversoldY);
+        // Restore the reference lines over the shaded zones.
+        [80, 50, 20].forEach((level, index) => {
+          const y = stochBounds.bottom - (level / 100) * (stochBounds.bottom - stochBounds.top);
+          sCtx.beginPath(); sCtx.setLineDash(index === 1 ? [] : [5, 5]);
+          sCtx.strokeStyle = index === 1
+            ? themeStyles.getPropertyValue('--canvas-grid-strong').trim() || 'rgba(147,164,190,.28)'
+            : canvasGrid;
+          sCtx.moveTo(stochBounds.left, y); sCtx.lineTo(stochBounds.right, y); sCtx.stroke();
+          sCtx.setLineDash([]);
+        });
+        drawOscillatorLine(sCtx, stoch.k, stochCanvas, stochBounds, '#c084fc', 2.1);
+        drawOscillatorLine(sCtx, stoch.d, stochCanvas, stochBounds, '#38bdf8', 1.8);
+        document.getElementById('stochStatus').textContent = `Upper 80 · Mid 50 · Lower 20 · %K ${stoch.k.at(-1)?.toFixed(1) ?? '--'} · %D ${stoch.d.at(-1)?.toFixed(1) ?? '--'}`;
+
+        // 6. Volume
         const maxV = Math.max(...vols, 1);
+        const volSma = sma(20, candles.map(candle => +candle[5] || 0)).slice(visibleOffset);
         vCtx.clearRect(0, 0, volCanvas.width, volCanvas.height);
-        vCtx.fillStyle = '#070c18'; vCtx.fillRect(0, 0, volCanvas.width, volCanvas.height);
+        vCtx.fillStyle = canvasBg; vCtx.fillRect(0, 0, volCanvas.width, volCanvas.height);
         vols.forEach((v, i) => {
           const x = i * (volCanvas.width / vols.length);
           const hBar = (v / maxV) * volCanvas.height;
           vCtx.fillStyle = closes[i] >= (+visible[i][1]) ? 'rgba(0,255,136,0.55)' : 'rgba(255,68,102,0.55)';
           vCtx.fillRect(x, volCanvas.height - hBar, Math.max(volCanvas.width / vols.length - 1, 1), hBar);
         });
+        vCtx.beginPath(); vCtx.strokeStyle = '#ffd93d'; vCtx.lineWidth = 1.8;
+        let volLineStarted = false;
+        volSma.forEach((value, i) => {
+          if (!Number.isFinite(value)) { volLineStarted = false; return; }
+          const x = i * (volCanvas.width / vols.length) + (volCanvas.width / vols.length) * 0.5;
+          const y = volCanvas.height - (value / maxV) * volCanvas.height;
+          if (!volLineStarted) { vCtx.moveTo(x, y); volLineStarted = true; } else vCtx.lineTo(x, y);
+        });
+        vCtx.stroke();
+        document.getElementById('volStatus').textContent = `Last volume ${Math.round(vols.at(-1) || 0)} · SMA 20 ${Math.round(volSma.at(-1) || 0)}`;
+
+        // Refresh P&F before reading its state for confluence.
+        if (window.PNF) window.PNF.update(candles);
 
         // Fib table & signals
         const lastP = closes.at(-1), prevP = closes.at(-2) || lastP;
         const move = prevP ? Math.abs(lastP - prevP) / prevP : 0;
-        const lastRSI = rsiArr.at(-1);
-        const e20Last = e20.at(-1) ?? lastP, e50Last = e50.at(-1) ?? lastP;
-        const bias = e20Last >= e50Last ? 'bullish' : 'bearish';
-        const decision = bias === 'bullish' ? 'LONG BIAS' : 'SHORT BIAS';
-        const score = Math.min(95, Math.max(35, Math.round(50 + (lastRSI - 50) * 0.6)));
+        const lastRSI = rsi8Last;
+
+        const macdBullish = Number.isFinite(macdLast) && Number.isFinite(signalLast) ? macdLast > signalLast : null;
+        const stochBullish = Number.isFinite(stoch.k.at(-1)) && Number.isFinite(stoch.d.at(-1)) ? stoch.k.at(-1) > stoch.d.at(-1) : null;
+        const pnfSignal = window.PNF?.getSignal() ?? null;
+        const confluence = [
+          { label: 'EMA 20 / 50', bullish: e20Last >= e50Last },
+          { label: 'Price / VWAP', bullish: lastP >= vwapLast },
+          { label: 'RSI 8 / 55', bullish: Number.isFinite(rsi8Last) && Number.isFinite(rsi55Last) ? rsi8Last > rsi55Last : null },
+          { label: 'MACD / Signal', bullish: macdBullish },
+          { label: 'StochRSI K / D', bullish: stochBullish },
+          { label: 'Andrews Pitchfork', bullish: settings.showPitchfork ? pitchforkSignal?.bullish ?? null : null, detail: !settings.showPitchfork ? 'Off' : pitchforkSignal ? `${pitchforkSignal.bullish ? 'above' : 'below'} median · ${pitchforkSignal.distancePct.toFixed(2)}%` : 'Waiting for pivots' },
+          { label: 'P&F column', bullish: pnfSignal?.bullish ?? null, detail: pnfSignal ? `${pnfSignal.direction} · ${pnfSignal.boxes} boxes${pnfSignal.latestPattern ? ` · ${pnfSignal.latestPattern.type}` : ''}` : 'Building' }
+        ];
+        const bullishCount = confluence.filter(item => item.bullish === true).length;
+        const activeCount = confluence.filter(item => item.bullish !== null).length;
+        const score = activeCount ? Math.round((bullishCount / activeCount) * 100) : 50;
+        const decision = score >= 60 ? 'LONG BIAS' : score <= 40 ? 'SHORT BIAS' : 'NEUTRAL';
+        const biasColor = score >= 60 ? '#00ff88' : score <= 40 ? '#ff6b6b' : '#ffd93d';
+        const bias = score >= 60 ? 'bullish' : score <= 40 ? 'bearish' : 'neutral';
+        const rsiBiasText = Number.isFinite(rsi8Last) && Number.isFinite(rsi55Last) ? (rsi8Last > rsi55Last ? 'bullish' : 'bearish') : 'warming';
+        document.getElementById('signalPreview').textContent = `Confluence ${bullishCount}/${activeCount} bullish · BB width ${(bbWidthPct * 100).toFixed(2)}% · RSI 8/55 ${rsiBiasText} · VWAP ${lastP >= vwapLast ? 'above' : 'below'}`;
+        document.getElementById('confluenceMetrics').innerHTML = confluence.map(item => {
+          const color = item.bullish === null ? '#a0a9bd' : item.bullish ? '#00ff88' : '#ff8c9b';
+          const marker = item.bullish === null ? '…' : item.bullish ? '▲' : '▼';
+          return `<div style="padding:7px 9px;border:1px solid rgba(102,126,234,.18);border-radius:7px;background:rgba(255,255,255,.035);font-size:11px;color:${color}">${marker} ${item.label}${item.detail ? ` · ${item.detail}` : ''}</div>`;
+        }).join('');
+        document.getElementById('signalMetrics').innerHTML = [
+          { label: 'Overall bias', value: decision, color: biasColor },
+          { label: 'Confluence score', value: `${score}% · ${bullishCount}/${activeCount}`, color: biasColor },
+          { label: 'RSI 8 / 55', value: Number.isFinite(rsi8Last) && Number.isFinite(rsi55Last) ? `${rsi8Last.toFixed(1)} / ${rsi55Last.toFixed(1)}` : 'Warming up', color: Number.isFinite(rsi8Last) && Number.isFinite(rsi55Last) && rsi8Last >= rsi55Last ? '#00ff88' : '#ff8c9b' }
+        ].map(item => `<div style="padding:7px 9px;border:1px solid rgba(102,126,234,.18);border-radius:7px;background:rgba(255,255,255,.035);font-size:11px;color:${item.color}"><span style="display:block;color:#a0a9bd;font-size:9px;text-transform:uppercase;letter-spacing:.05em">${item.label}</span><strong>${item.value}</strong></div>`).join('');
 
         document.getElementById('livePrice').textContent = lastP.toFixed(4);
-        document.getElementById('signalBadge').textContent = `${decision} (${score})`;
-        document.getElementById('signalDisplay').textContent = `Price ${lastP.toFixed(4)} | EMA20 ${e20Last.toFixed(4)} | EMA50 ${e50Last.toFixed(4)} | RSI ${lastRSI.toFixed(1)}`;
+        const signalBadge = document.getElementById('signalBadge');
+        signalBadge.textContent = `${decision} (${score}%)`;
+        signalBadge.style.color = biasColor;
+        document.getElementById('signalDisplay').textContent = `Price ${lastP.toFixed(4)} | VWAP ${vwapLast.toFixed(4)} | EMA20 ${e20Last.toFixed(4)} | EMA50 ${e50Last.toFixed(4)} | RSI8 ${Number.isFinite(lastRSI) ? lastRSI.toFixed(1) : 'warming'}`;
+        document.getElementById('fibHeader').textContent = `🎯 Fibonacci Levels (${fibSource})`;
         document.getElementById('fibResultsIndex').innerHTML = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1].map(r => {
-          const p = maxP - r * range;
+          const p = fibHigh - r * fibRange;
           return `<tr><td>${r}</td><td>${p.toFixed(4)}</td><td>${Math.abs(lastP - p).toFixed(4)}</td></tr>`;
         }).join('');
 
-        updateLetters(move, lastRSI, range / lastP, visible);
-        if (window.PNF) window.PNF.update(candles);
+        updateLetters(move, lastRSI, bbWidthPct, visible);
 
-        const hist = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
-        hist.unshift({ timestamp: Date.now(), signal: `${decision} @ ${lastP.toFixed(4)}`, details: { decision, score, bias, mode: 'SHEET_SYNC', vwapMatrix: 'SYNCED', ecgAnomaly: 'NONE', ecgNote: 'Nominal' } });
-        localStorage.setItem(HISTORY_KEY, JSON.stringify(hist.slice(0, 500)));
+        if (!options.skipHistory) {
+          const lastCandleTime = candles.at(-1)[0];
+          const dedupeKey = `${lastCandleTime}|${lastP.toFixed(4)}|${decision}|${score}`;
+          const hist = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+          if (localStorage.getItem(LAST_HIST_KEY) !== dedupeKey) {
+            hist.unshift({ timestamp: Date.now(), signal: `${decision} @ ${lastP.toFixed(4)}`, details: { decision, score, bias, mode: 'SHEET_SYNC', vwapMatrix: vwapLast.toFixed(4), ecgAnomaly: bbWidthPct < 0.0015 ? 'SQUEEZE' : 'NONE', ecgNote: `${bullishCount}/${activeCount} bullish` } });
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(hist.slice(0, 500)));
+            localStorage.setItem(LAST_HIST_KEY, dedupeKey);
+          }
+          const historyCount = document.getElementById('historyCount');
+          if (historyCount) historyCount.textContent = `History: ${hist.length} entries`;
+        }
       }
 
       function ingestCandles(candles) {
@@ -644,7 +1745,7 @@
 
         const barMap = { '1':'1m','5':'5m','15':'15m','60':'1H','240':'4H','1440':'1D','10080':'1W' };
         const bar = barMap[tf] || '1H';
-        fetch(`https://www.okx.com/api/v5/market/candles?instId=${encodeURIComponent(symbol)}&bar=${bar}&limit=200`)
+        fetch(`https://www.okx.com/api/v5/market/candles?instId=${encodeURIComponent(symbol)}&bar=${bar}&limit=250`)
           .then(r => r.json())
           .then(j => {
             if (j?.data?.length) {
@@ -663,35 +1764,223 @@
 
       function setInverted() { state.inverted = !state.inverted; draw(); return state.inverted; }
       function setZoom(z) { state.zoom = z; draw(); }
-      function applySettings(next) { Object.assign(settings, next); start(); }
+      function applySettings(next) {
+        Object.assign(settings, next);
+        draw();
+        if (window.PNF) window.PNF.forceRender();
+        start();
+      }
+      function updateCountdown() {
+        const el = document.getElementById('candleCountdown');
+        if (!el) return;
+        const durations = { '1': 60000, '5': 300000, '15': 900000, '60': 3600000, '240': 14400000, '1440': 86400000, '10080': 604800000 };
+        const duration = durations[document.getElementById('timeframeSelector').value] || durations['60'];
+        const latestTime = state.candles.length ? +state.candles.at(-1)[0] : NaN;
+        const candleStart = latestTime < 1e12 ? latestTime * 1000 : latestTime;
+        let closeAt = Number.isFinite(candleStart) && candleStart > 0
+          ? candleStart + duration
+          : (Math.floor(Date.now() / duration) + 1) * duration;
+        if (closeAt <= Date.now()) closeAt = (Math.floor(Date.now() / duration) + 1) * duration;
+        const remaining = Math.max(0, closeAt - Date.now());
+        const totalSeconds = Math.ceil(remaining / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+        const clock = days ? `${days}d ${String(hours).padStart(2, '0')}:` : hours ? `${String(hours).padStart(2, '0')}:` : '';
+        el.textContent = `Candle closes in ${clock}${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+      }
 
-      return { start, ingestCandles, setInverted, setZoom, applySettings, forceFetch: fetchFromBackendOrOKX };
+      return { start, ingestCandles, setInverted, setZoom, applySettings, forceFetch: fetchFromBackendOrOKX, updateCountdown, setCursor(cursor) { state.cursor = cursor; draw({ skipHistory: true }); } };
     })();
 
     document.addEventListener('DOMContentLoaded', () => {
+      const logoFallback = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="34" fill="#05070b"/><path d="M52 274h105l28-52 36 105 45-166 35 113h159" fill="none" stroke="#eaf5ff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><text x="256" y="365" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="84" font-weight="800" letter-spacing="-8">LIjV</text><text x="256" y="412" text-anchor="middle" fill="#b9c9dc" font-family="Arial,sans-serif" font-size="20" letter-spacing="2">LIQUIDITY ISN’T JUST VOLUME</text></svg>');
+      document.querySelectorAll('.welcome-logo, .logo-image').forEach(image => {
+        image.addEventListener('error', () => {
+          image.src = logoFallback;
+        }, { once: true });
+      });
+      const favicon = document.querySelector('link[rel="icon"]');
+      if (favicon) favicon.addEventListener('error', () => { favicon.href = logoFallback; }, { once: true });
+      const welcomeScreen = document.getElementById('welcomeScreen');
+      const welcomeTime = document.getElementById('welcomeTime');
+      const welcomeDate = document.getElementById('welcomeDate');
+      const dashboardDateTime = document.getElementById('dashboardDateTime');
+      const fibClockTicks = document.getElementById('fibClockTicks');
+      const svgNamespace = 'http://www.w3.org/2000/svg';
+      for (let tick = 0; tick < 60; tick++) {
+        const angle = (tick / 60) * Math.PI * 2 - Math.PI / 2;
+        const major = tick % 5 === 0;
+        const innerRadius = major ? 40 : 42.5;
+        const outerRadius = 45;
+        const mark = document.createElementNS(svgNamespace, 'line');
+        mark.setAttribute('x1', String(50 + Math.cos(angle) * innerRadius));
+        mark.setAttribute('y1', String(50 + Math.sin(angle) * innerRadius));
+        mark.setAttribute('x2', String(50 + Math.cos(angle) * outerRadius));
+        mark.setAttribute('y2', String(50 + Math.sin(angle) * outerRadius));
+        mark.setAttribute('class', major ? 'fib-tick major' : 'fib-tick');
+        fibClockTicks.appendChild(mark);
+      }
+      const fibHourHand = document.getElementById('fibHourHand');
+      const fibMinuteHand = document.getElementById('fibMinuteHand');
+      const fibSecondHand = document.getElementById('fibSecondHand');
+      const updateClocks = () => {
+        const now = new Date();
+        const hours = now.getHours() % 12;
+        const minutes = now.getMinutes();
+        const seconds = now.getSeconds() + now.getMilliseconds() / 1000;
+        const timeText = new Intl.DateTimeFormat(undefined, {
+          hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+        }).format(now);
+        const dateText = new Intl.DateTimeFormat(undefined, {
+          weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
+        }).format(now);
+        welcomeTime.textContent = timeText;
+        welcomeTime.dateTime = now.toISOString();
+        welcomeDate.textContent = dateText;
+        welcomeDate.dateTime = now.toISOString();
+        dashboardDateTime.textContent = `${dateText} · ${timeText}`;
+        dashboardDateTime.dateTime = now.toISOString();
+        fibHourHand.setAttribute('transform', `rotate(${hours * 30 + minutes * 0.5} 50 50)`);
+        fibMinuteHand.setAttribute('transform', `rotate(${minutes * 6 + seconds * 0.1} 50 50)`);
+        fibSecondHand.setAttribute('transform', `rotate(${seconds * 6} 50 50)`);
+      };
+      updateClocks();
+      setInterval(updateClocks, 1000);
+      document.getElementById('welcomeLaunch').addEventListener('click', () => {
+        welcomeScreen.classList.add('is-leaving');
+        welcomeScreen.setAttribute('aria-hidden', 'true');
+        window.setTimeout(() => {
+          welcomeScreen.hidden = true;
+          document.getElementById('marketSelector').focus();
+        }, 560);
+      });
+      document.getElementById('restartSystem').addEventListener('click', () => window.location.reload());
       const panel = document.getElementById('settingsPanel');
-      document.getElementById('settingsToggle').onclick = () => panel.classList.toggle('open');
-      document.getElementById('closeSettings').onclick = () => panel.classList.remove('open');
+      const settingsBackdrop = document.getElementById('settingsBackdrop');
+      const settingsToggle = document.getElementById('settingsToggle');
+      const chartContainer = document.getElementById('chartContainer');
+      const fullscreenToggle = document.getElementById('fullscreenToggle');
+      const fullscreenExit = document.getElementById('fullscreenExit');
+      let fallbackFullscreen = false;
+      let fullscreenWasActive = false;
+      const syncFullscreenUI = () => {
+        const isNativeFullscreen = document.fullscreenElement === chartContainer;
+        const isFullscreen = isNativeFullscreen || fallbackFullscreen;
+        document.body.classList.toggle('fullscreen-mode', isFullscreen);
+        chartContainer.classList.toggle('fullscreen', fallbackFullscreen);
+        fullscreenToggle.setAttribute('aria-pressed', String(isFullscreen));
+        fullscreenToggle.setAttribute('aria-label', isFullscreen ? 'Exit chart fullscreen' : 'Enter chart fullscreen');
+        fullscreenToggle.textContent = isFullscreen ? '⤢ Exit fullscreen' : '⛶ Fullscreen';
+        if (fullscreenWasActive && !isFullscreen) fullscreenToggle.focus();
+        fullscreenWasActive = isFullscreen;
+        if (isFullscreen && window.PNF && document.getElementById('pnfPanel').style.display !== 'none') window.PNF.forceRender();
+        window.dispatchEvent(new Event('resize'));
+      };
+      const exitFullscreen = async () => {
+        fallbackFullscreen = false;
+        if (document.fullscreenElement && document.exitFullscreen) {
+          try { await document.exitFullscreen(); } catch (_) { syncFullscreenUI(); }
+        } else {
+          syncFullscreenUI();
+        }
+      };
+      const setSettingsOpen = open => {
+        const wasOpen = panel.classList.contains('open');
+        panel.classList.toggle('open', open);
+        settingsBackdrop.classList.toggle('open', open);
+        panel.setAttribute('aria-hidden', String(!open));
+        settingsToggle.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('settings-open', open);
+        if (open) document.getElementById('closeSettings').focus();
+        else if (wasOpen) settingsToggle.focus();
+      };
+      waveCanvas.addEventListener('pointermove', event => {
+        const rect = waveCanvas.getBoundingClientRect();
+        MarketDashboard.setCursor({
+          x: (event.clientX - rect.left) * waveCanvas.width / rect.width,
+          y: (event.clientY - rect.top) * waveCanvas.height / rect.height
+        });
+      });
+      waveCanvas.addEventListener('pointerleave', () => MarketDashboard.setCursor(null));
+      settingsToggle.onclick = () => setSettingsOpen(!panel.classList.contains('open'));
+      document.getElementById('closeSettings').onclick = () => setSettingsOpen(false);
+      settingsBackdrop.onclick = () => setSettingsOpen(false);
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && panel.classList.contains('open')) {
+          setSettingsOpen(false);
+        } else if (event.key === 'Escape' && fallbackFullscreen) {
+          exitFullscreen();
+        } else if (event.key === 'Tab' && !event.altKey && !event.ctrlKey && !event.metaKey && panel.classList.contains('open')) {
+          const focusable = [...panel.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+            .filter(element => element.getClientRects().length > 0);
+          if (!focusable.length) {
+            event.preventDefault();
+            panel.focus();
+            return;
+          }
+          const first = focusable[0];
+          const last = focusable.at(-1);
+          if (event.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+      document.addEventListener('focusin', event => {
+        if (!panel.classList.contains('open') || panel.contains(event.target)) return;
+        const firstFocusable = panel.querySelector('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [contenteditable="true"], [tabindex]:not([tabindex="-1"])');
+        (firstFocusable || panel).focus();
+      });
       document.getElementById('refreshData').onclick = () => MarketDashboard.forceFetch();
       document.getElementById('marketSelector').onchange = () => MarketDashboard.forceFetch();
       document.getElementById('timeframeSelector').onchange = () => MarketDashboard.forceFetch();
+      setInterval(() => MarketDashboard.updateCountdown(), 1000);
+      MarketDashboard.updateCountdown();
       document.getElementById('invertChartBtn').onclick = function() {
         const inv = MarketDashboard.setInverted();
         this.textContent = inv ? '🔃 Normal' : '🔃 Invert';
       };
-      document.getElementById('fullscreenToggle').onclick = () => {
-        document.getElementById('chartContainer').classList.toggle('fullscreen');
-        document.body.classList.toggle('fullscreen-mode');
+      fullscreenToggle.onclick = async () => {
+        if (document.fullscreenElement === chartContainer || fallbackFullscreen) {
+          await exitFullscreen();
+          return;
+        }
+        if (chartContainer.requestFullscreen) {
+          try {
+            await chartContainer.requestFullscreen();
+            return;
+          } catch (_) {
+            // Use the CSS fullscreen layout when the browser blocks the native request.
+          }
+        }
+        fallbackFullscreen = true;
+        syncFullscreenUI();
       };
+      fullscreenExit.onclick = exitFullscreen;
+      document.addEventListener('fullscreenchange', syncFullscreenUI);
       document.getElementById('pnfTabBtn').onclick = () => {
         const p = document.getElementById('pnfPanel');
         const open = p.style.display === 'none';
         p.style.display = open ? 'block' : 'none';
         if (open) window.PNF.forceRender();
       };
+      document.getElementById('pnfZoomSlider').oninput = event => window.PNF.setZoom(event.target.value);
+      document.getElementById('pnfZoomOut').onclick = () => window.PNF.setZoom(parseFloat(document.getElementById('pnfZoomSlider').value) - 0.2);
+      document.getElementById('pnfZoomIn').onclick = () => window.PNF.setZoom(parseFloat(document.getElementById('pnfZoomSlider').value) + 0.2);
+      document.getElementById('pnfZoomFit').onclick = () => window.PNF.setZoom(1);
+      document.getElementById('pnfViewToggle').onclick = () => window.PNF.toggleNumericView();
+      window.addEventListener('resize', () => {
+        const pnfPanel = document.getElementById('pnfPanel');
+        if (pnfPanel.style.display !== 'none') window.PNF.forceRender();
+      });
       document.getElementById('zoomSlider').oninput = e => {
         const z = parseFloat(e.target.value) || 1;
-        document.getElementById('zoomDisplay').textContent = z.toFixed(1) + 'x';
+        document.getElementById('zoomDisplay').textContent = z.toFixed(1) + '×';
         MarketDashboard.setZoom(z);
       };
       document.getElementById('applySettings').onclick = () => {
@@ -702,6 +1991,7 @@
           showFib: document.getElementById('showFib').checked,
           showRSI: document.getElementById('showRSI').checked,
           showMACD: document.getElementById('showMACD').checked,
+          showStoch: document.getElementById('showStoch').checked,
           showVolume: document.getElementById('showVolume').checked,
           showPitchfork: document.getElementById('showPitchfork').checked,
           showBB: document.getElementById('showBB').checked,
@@ -710,15 +2000,20 @@
           bbPeriod: parseInt(document.getElementById('bbPeriod').value, 10) || 20,
           bbStdDev: parseFloat(document.getElementById('bbStdDev').value) || 2
         });
-        panel.classList.remove('open');
+        setSettingsOpen(false);
       };
       document.getElementById('resetSettings').onclick = () => {
         document.getElementById('themeSelect').value = 'dark';
         document.body.setAttribute('data-theme', 'dark');
         document.getElementById('updateInterval').value = 15;
+        document.getElementById('bbPeriod').value = 20;
+        document.getElementById('bbStdDev').value = 2;
         document.getElementById('zoomSlider').value = 1;
-        document.getElementById('zoomDisplay').textContent = '1.0x';
-        MarketDashboard.applySettings({ interval: 15, showFib: true, showRSI: true, showMACD: true, showVolume: true, showBB: true, showVWAP: true, showFVG: true });
+        document.getElementById('zoomDisplay').textContent = '1.0×';
+        ['showFib', 'showRSI', 'showMACD', 'showVolume', 'showStoch', 'showPitchfork', 'showBB', 'showVWAP', 'showFVG'].forEach(id => {
+          document.getElementById(id).checked = true;
+        });
+        MarketDashboard.applySettings({ interval: 15, showFib: true, showRSI: true, showMACD: true, showStoch: true, showVolume: true, showPitchfork: true, showBB: true, showVWAP: true, showFVG: true, bbPeriod: 20, bbStdDev: 2 });
         MarketDashboard.setZoom(1);
       };
 
